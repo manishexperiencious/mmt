@@ -6,7 +6,13 @@
 
 For a local preview run `python3 -m http.server 8000 --directory public` and visit http://localhost:8000.
 
-The static site uses the uploaded child theme’s branding, CSS tokens and header styles. Edit public/planner.js to change the three sample itineraries. The planner uses the selected dates in the browser and downloads a text file. It has no live pricing, reservation service, accounts or CMS connection. Vercel serves the files directly.
+## Travel pages
+
+The homepage defaults to flights. Direct links include `/flights/`, `/hotels/`, `/trains/`, `/buses/`, `/cabs/`, `/holidays/`, `/homestays/` and `/activities/`. Serve the public directory at the domain root.
+
+The shared interface in public/travel.js uses a fixed city list and illustrative schedules and prices. It does not query providers or check whether a particular route exists. My Trips stores saved options in localStorage on the current device. Anyone using the same browser profile can see them. Remove entries on /my-trips/ or clear site data to erase them.
+
+The planner at /planner/ generates downloadable itineraries for Goa, Kerala, Jaipur and Agra. Edit public/planner.js to change the suggestions. There are no accounts, payments, live reservations or CMS connections on the static site.
 
 The optional WordPress source is for separate development. Its Docker setup uses WordPress's default cache. The changes affect new installations and leave any existing database records intact. Never upload local credentials. The original planning documents and duplicate theme copy are omitted.
 
@@ -16,3 +22,8 @@ The optional WordPress source is for separate development. Its Docker setup uses
 - [Goa](https://images.unsplash.com/photo-1512343879784-a960bf40e7f2)
 - [Jaipur](https://images.unsplash.com/photo-1599661046289-e31897846e41)
 - [Kerala](https://images.unsplash.com/photo-1602216056096-3b40cc0c9944)
+
+- [Airplane wing](https://images.unsplash.com/photo-1436491865332-7a61a109cc05)
+- [Agra](https://images.unsplash.com/photo-1564507592333-c60657eea523)
+
+Icons from [Lucide](https://lucide.dev/) are included with their license in public/lucide-license.txt.

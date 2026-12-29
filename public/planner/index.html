@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Planner | WanderTrip</title>
+    <link rel="stylesheet" href="/travel.css" />
+    <script defer src="/travel.js"></script>
+    <script defer src="/planner.js"></script>
+  </head>
+  <body data-page="planner">
+    <header></header>
+    <main>
+      <section class="panel" aria-label="Travel planner">
+        <nav aria-label="Travel services"></nav>
+        <div id="search">
+          <form>
+            <label>Destination<select id="place"></select></label>
+            <label>Start date<input id="start" type="date" required /></label>
+            <label
+              >Duration<select id="days">
+                <option value="2">2 days</option>
+                <option selected value="3">3 days</option>
+                <option value="4">4 days</option>
+              </select></label
+            >
+            <button>Plan my trip →</button>
+          </form>
+          <section id="plan" hidden>
+            <h2 tabindex="-1"></h2>
+            <ol></ol>
+            <a download="WanderTrip.txt">Download itinerary ↓</a>
+          </section>
+          <section id="ideas">
+            <h2>Handpicked getaways</h2>
+            <div class="cards itinerary"></div>
+          </section>
+        </div>
+      </section>
+      <section id="results" hidden></section>
+      <section id="explore"></section>
+    </main>
+    <footer></footer>
+    <noscript
+      >Enable JavaScript to search trips and build an itinerary.</noscript
+    >
+  </body>
+</html>
