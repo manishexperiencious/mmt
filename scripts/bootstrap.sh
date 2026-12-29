@@ -63,14 +63,6 @@ echo "🔗 Setting pretty permalinks..."
 docker-compose run --rm wordpress-cli rewrite structure '/%postname%/'
 docker-compose run --rm wordpress-cli rewrite flush
 
-echo "📦 Installing Redis object cache (if available)..."
-if docker-compose run --rm wordpress-cli plugin is-installed redis-cache 2>/dev/null; then
-    docker-compose run --rm wordpress-cli plugin activate redis-cache
-    docker-compose run --rm wordpress-cli redis enable
-else
-    echo "ℹ️  redis-cache plugin not installed. Skipping."
-fi
-
 echo ""
 echo "============================================================"
 echo "✅ Bootstrap Complete!"
@@ -79,14 +71,8 @@ echo ""
 echo "🌐 WordPress Site:    ${SITE_URL:-http://localhost:8080}"
 echo "🔐 WP-Admin:          ${SITE_URL:-http://localhost:8080}/wp-admin"
 echo "📧 Mailpit (Email):   http://localhost:8025"
-echo "🏥 Health Check:      ${SITE_URL:-http://localhost:8080}/wp-json/ota/v1/health"
 echo ""
 echo "👤 Admin Login:"
 echo "   Username: ${ADMIN_USER:-admin}"
 echo "   Password: ${ADMIN_PASSWORD:-admin_secure_pass}"
-echo ""
-echo "⚠️  Next Steps:"
-echo "   1. Complete M1: Scaffold ota-travelfic-child theme"
-echo "   2. Complete M2: Build ota-core plugin"
-echo "   3. Run seeder: docker-compose run --rm wordpress-cli eval-file wp-content/plugins/ota-core/scripts/seed.php"
 echo ""

@@ -74,15 +74,6 @@ Write-Host "🔗 Setting pretty permalinks..." -ForegroundColor Cyan
 docker-compose run --rm wordpress-cli rewrite structure '/%postname%/'
 docker-compose run --rm wordpress-cli rewrite flush
 
-Write-Host "📦 Installing Redis object cache (if available)..." -ForegroundColor Cyan
-$redisCacheInstalled = docker-compose run --rm wordpress-cli plugin is-installed redis-cache 2>$null
-if ($LASTEXITCODE -eq 0) {
-    docker-compose run --rm wordpress-cli plugin activate redis-cache
-    docker-compose run --rm wordpress-cli redis enable
-} else {
-    Write-Host "ℹ️  redis-cache plugin not installed. Skipping." -ForegroundColor Gray
-}
-
 Write-Host ""
 Write-Host "============================================================" -ForegroundColor Green
 Write-Host "✅ Bootstrap Complete!" -ForegroundColor Green
@@ -91,14 +82,8 @@ Write-Host ""
 Write-Host "🌐 WordPress Site:    $siteUrl" -ForegroundColor White
 Write-Host "🔐 WP-Admin:          $siteUrl/wp-admin" -ForegroundColor White
 Write-Host "📧 Mailpit (Email):   http://localhost:8025" -ForegroundColor White
-Write-Host "🏥 Health Check:      $siteUrl/wp-json/ota/v1/health" -ForegroundColor White
 Write-Host ""
 Write-Host "👤 Admin Login:" -ForegroundColor Cyan
 Write-Host "   Username: $adminUser" -ForegroundColor White
 Write-Host "   Password: $adminPass" -ForegroundColor White
-Write-Host ""
-Write-Host "⚠️  Next Steps:" -ForegroundColor Yellow
-Write-Host "   1. Complete M1: Scaffold ota-travelfic-child theme"
-Write-Host "   2. Complete M2: Build ota-core plugin"
-Write-Host "   3. Run seeder: docker-compose run --rm wordpress-cli eval-file wp-content/plugins/ota-core/scripts/seed.php"
 Write-Host ""

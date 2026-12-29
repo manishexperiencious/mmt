@@ -38,18 +38,9 @@ final class Roles
             'ota_resend_voucher'   => true,
         ];
 
-        $financeCaps = [
-            'read'               => true,
-            'ota_view_dashboard' => true,
-            'ota_view_bookings'  => true,
-            'ota_manage_refunds' => true,
-            'ota_export_finance' => true,
-        ];
-
         add_role('ota_content_editor', 'OTA Content Editor', $editorCaps);
         add_role('ota_travel_ops', 'OTA Travel Ops', $opsCaps);
         add_role('ota_support_agent', 'OTA Support Agent', $supportCaps);
-        add_role('ota_finance', 'OTA Finance', $financeCaps);
 
         $admin = get_role('administrator');
         if ($admin !== null) {
@@ -60,8 +51,6 @@ final class Roles
                 'ota_manage_bookings',
                 'ota_manage_enquiries',
                 'ota_resend_voucher',
-                'ota_manage_refunds',
-                'ota_export_finance',
             ] as $cap) {
                 $admin->add_cap($cap);
             }

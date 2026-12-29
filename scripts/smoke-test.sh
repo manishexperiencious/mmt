@@ -30,7 +30,7 @@ check_status "Revalidate rejects unsigned request" 401 POST "$BASE_URL/wp-json/o
 check_status "CMS compose" 200 GET "$BASE_URL/wp-json/ota/v1/cms/compose?zone=home-featured&sources=wordpress"
 check_status "Sitemap index" 200 GET "$BASE_URL/sitemap_index.xml"
 
-for p in /checkout /booking-confirmation /my-trips; do
+for p in /booking-confirmation /my-trips; do
   hdr=$(curl -s -I "$BASE_URL$p" | tr -d '\r')
   if echo "$hdr" | grep -iq 'cache-control:.*no-store'; then
     echo "PASS [no-store] $p"

@@ -9,7 +9,7 @@ $brand_name = ota_child_brand_name();
 $brand_opts = get_option('ota_brand_settings', []);
 $disclosure = is_array($brand_opts) && !empty($brand_opts['affiliate_disclosure'])
     ? (string) $brand_opts['affiliate_disclosure']
-    : __('Some travel links on this platform may direct to trusted partner suppliers. Final fares and availability are confirmed before payment.', 'ota-travelfic-child');
+    : __('Some travel links on this platform may direct to trusted partner suppliers. Check fares and availability directly with the supplier.', 'ota-travelfic-child');
 ?>
 <footer class="ota-footer">
     <div class="ota-container ota-footer-grid">
@@ -49,7 +49,7 @@ $disclosure = is_array($brand_opts) && !empty($brand_opts['affiliate_disclosure'
             <ul>
                 <li><a href="<?php echo esc_url(home_url('/privacy-policy/')); ?>"><?php esc_html_e('Privacy Policy', 'ota-travelfic-child'); ?></a></li>
                 <li><a href="<?php echo esc_url(home_url('/terms/')); ?>"><?php esc_html_e('Terms & Conditions', 'ota-travelfic-child'); ?></a></li>
-                <li><a href="<?php echo esc_url(home_url('/cancellation-policy/')); ?>"><?php esc_html_e('Cancellation & Refunds', 'ota-travelfic-child'); ?></a></li>
+                <li><a href="<?php echo esc_url(home_url('/cancellation-policy/')); ?>"><?php esc_html_e('Cancellation Policy', 'ota-travelfic-child'); ?></a></li>
             </ul>
         </div>
     </div>

@@ -80,7 +80,6 @@ add_action('send_headers', 'ota_guards_cors_handler', 5);
  */
 function ota_guards_private_route_cache_control() {
     $private_paths = [
-        '/checkout',
         '/booking-confirmation',
         '/my-trips',
         '/my-account',

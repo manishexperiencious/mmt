@@ -149,7 +149,7 @@ add_action('wp_enqueue_scripts', 'ota_child_enqueue_assets', 20);
  */
 function ota_child_dequeue_parent_on_booking_screens() {
     // List of booking screens where we want minimal CSS/JS
-    $booking_screens = ['/checkout', '/my-trips', '/booking-confirmation'];
+    $booking_screens = ['/my-trips', '/booking-confirmation'];
     $request_uri = parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH);
     
     foreach ($booking_screens as $screen) {
@@ -181,10 +181,6 @@ function ota_child_body_classes($classes) {
     }
     
     // Add class for specific pages
-    if (is_page('checkout')) {
-        $classes[] = 'ota-checkout-page';
-    }
-    
     if (is_page('my-trips')) {
         $classes[] = 'ota-my-trips-page';
     }

@@ -1,0 +1,187 @@
+/**
+ * Design Tokens — Cosmos-Inspired Design System
+ * 
+ * Synced with theme.json and configurable via WP-Admin → OTA Manager → Brand Settings
+ * Reference: docs/design-system.md
+ */
+
+:root {
+    /* ============================================================
+       Color Palette (Cosmos-Inspired)
+       ============================================================ */
+    --ota-navy: #04142b;
+    --ota-navy-mid: #0b2c59;
+    --ota-primary: #008cff;
+    --ota-primary-dark: #0069c4;
+    --ota-cta-red: #eb2026;
+    --ota-accent: #ff6600;
+    --ota-gold: #d49a00;
+    --ota-success: #0a8754;
+    --ota-warning: #b76e00;
+    --ota-danger: #c92a2a;
+    
+    --ota-bg: #f2f4f8;
+    --ota-surface: #ffffff;
+    --ota-surface-tint: #eef6ff;
+    --ota-border: #dde3ec;
+    --ota-text: #1d2433;
+    --ota-text-muted: #5c667a;
+    
+    /* ============================================================
+       Typography
+       ============================================================ */
+    --ota-font: "Inter", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --ota-font-mono: "SF Mono", Monaco, "Cascadia Code", "Roboto Mono", Consolas, "Courier New", monospace;
+    
+    /* Font Sizes */
+    --ota-text-xs: 0.8125rem;      /* 13px */
+    --ota-text-sm: 0.875rem;       /* 14px */
+    --ota-text-base: 0.9375rem;    /* 15px */
+    --ota-text-md: 1rem;           /* 16px */
+    --ota-text-lg: 1.125rem;       /* 18px */
+    --ota-text-xl: 1.25rem;        /* 20px */
+    --ota-text-2xl: 1.5rem;        /* 24px */
+    --ota-text-3xl: 1.875rem;      /* 30px */
+    
+    /* Font Weights */
+    --ota-font-normal: 400;
+    --ota-font-medium: 500;
+    --ota-font-semibold: 600;
+    --ota-font-bold: 700;
+    --ota-font-extrabold: 800;
+    
+    /* Line Heights */
+    --ota-leading-tight: 1.2;
+    --ota-leading-snug: 1.4;
+    --ota-leading-normal: 1.6;
+    --ota-leading-relaxed: 1.8;
+    
+    /* ============================================================
+       Spacing Scale (Base 4px)
+       ============================================================ */
+    --ota-space-1: 4px;
+    --ota-space-2: 8px;
+    --ota-space-3: 12px;
+    --ota-space-4: 16px;
+    --ota-space-5: 20px;
+    --ota-space-6: 24px;
+    --ota-space-8: 32px;
+    --ota-space-10: 40px;
+    --ota-space-12: 48px;
+    --ota-space-16: 64px;
+    --ota-space-20: 80px;
+    
+    /* ============================================================
+       Border Radius
+       ============================================================ */
+    --ota-radius-sm: 4px;
+    --ota-radius-md: 8px;
+    --ota-radius-lg: 12px;
+    --ota-radius-hero: 16px;
+    --ota-radius-pill: 9999px;
+    
+    /* ============================================================
+       Shadows (Elevation)
+       ============================================================ */
+    --ota-shadow-sm: 0 1px 4px rgba(4, 20, 43, 0.06);
+    --ota-shadow-md: 0 6px 24px rgba(4, 20, 43, 0.09);
+    --ota-shadow-lg: 0 12px 32px rgba(4, 20, 43, 0.12);
+    --ota-shadow-hero: 0 16px 40px rgba(4, 20, 43, 0.22);
+    
+    /* ============================================================
+       Z-Index Layers
+       ============================================================ */
+    --ota-z-base: 1;
+    --ota-z-dropdown: 10;
+    --ota-z-sticky: 20;
+    --ota-z-header: 40;
+    --ota-z-popover: 60;
+    --ota-z-modal: 100;
+    --ota-z-toast: 120;
+    
+    /* ============================================================
+       Transitions
+       ============================================================ */
+    --ota-transition-fast: 150ms ease-in-out;
+    --ota-transition-base: 250ms ease-in-out;
+    --ota-transition-slow: 350ms ease-in-out;
+    
+    /* ============================================================
+       Breakpoints (For Reference in JS)
+       ============================================================ */
+    --ota-screen-sm: 640px;
+    --ota-screen-md: 768px;
+    --ota-screen-lg: 1024px;
+    --ota-screen-xl: 1280px;
+    --ota-screen-2xl: 1536px;
+    
+    /* ============================================================
+       Layout
+       ============================================================ */
+    --ota-container-max: 1240px;
+    --ota-container-padding-mobile: 16px;
+    --ota-container-padding-desktop: 24px;
+}
+
+/* ============================================================
+   Dark Mode Support (Optional)
+   ============================================================ */
+@media (prefers-color-scheme: dark) {
+    :root {
+        /* Override tokens for dark mode if needed */
+        /* --ota-bg: #0f1419; */
+        /* --ota-surface: #1a1f26; */
+        /* --ota-text: #e4e6eb; */
+        /* --ota-text-muted: #8a93a0; */
+    }
+}
+
+/* ============================================================
+   Reduced Motion (Accessibility)
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* ============================================================
+   Focus Visible (Enhanced Accessibility)
+   ============================================================ */
+:focus-visible {
+    outline: 2px solid var(--ota-primary);
+    outline-offset: 2px;
+    border-radius: 2px;
+}
+
+/* ============================================================
+   Tabular Numerals (For Prices, Times, Durations)
+   ============================================================ */
+.ota-tabular-nums,
+.ota-price,
+.ota-time,
+.ota-duration,
+.ota-countdown {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum";
+}
+
+/* ============================================================
+   Utility: Visually Hidden (Screen Reader Only)
+   ============================================================ */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+}

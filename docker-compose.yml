@@ -1,5 +1,3 @@
-version: '3.8'
-
 services:
   wordpress:
     image: wordpress:php8.2-apache
@@ -18,7 +16,6 @@ services:
         define('WP_DEBUG_LOG', true);
         define('WP_DEBUG_DISPLAY', false);
         define('DISABLE_WP_CRON', true);
-        define('OTA_WEBHOOK_SECRET', '${OTA_WEBHOOK_SECRET:-dev_webhook_secret_change_in_production}');
         define('OTA_PII_KEY', '${OTA_PII_KEY:-dev_pii_encryption_key_32_chars}');
         define('OTA_JWT_SECRET', '${OTA_JWT_SECRET:-dev_jwt_secret_change_in_prod}');
         define('OTA_CORS_ORIGINS', '${OTA_CORS_ORIGINS:-}');
@@ -27,7 +24,6 @@ services:
       - wordpress_data:/var/www/html
     depends_on:
       - mariadb
-      - redis
     networks:
       - ota-network
     restart: unless-stopped
@@ -50,14 +46,6 @@ services:
       --collation-server=utf8mb4_unicode_ci
       --innodb-file-per-table=1
       --innodb-buffer-pool-size=256M
-
-  redis:
-    image: redis:7-alpine
-    container_name: ota-redis
-    networks:
-      - ota-network
-    restart: unless-stopped
-    command: redis-server --maxmemory 128mb --maxmemory-policy allkeys-lru
 
   mailpit:
     image: axllent/mailpit

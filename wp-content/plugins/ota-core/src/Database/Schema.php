@@ -84,31 +84,6 @@ final class Schema
   KEY idx_state_created (state, created_at)
 ) {$charset};",
 
-            "CREATE TABLE {$prefix}ota_payments (
-  id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
-  payment_ref varchar(40) NOT NULL,
-  booking_id bigint(20) unsigned NOT NULL,
-  gateway varchar(32) NOT NULL,
-  gateway_order_id varchar(100) DEFAULT NULL,
-  gateway_payment_id varchar(100) DEFAULT NULL,
-  amount decimal(12,2) NOT NULL,
-  currency varchar(8) NOT NULL,
-  status varchar(24) NOT NULL,
-  webhook_event_id varchar(100) DEFAULT NULL,
-  payload_hash varchar(64) DEFAULT NULL,
-  refund_ref varchar(100) DEFAULT NULL,
-  refund_amount decimal(12,2) DEFAULT NULL,
-  refunded_at datetime DEFAULT NULL,
-  failure_reason varchar(255) DEFAULT NULL,
-  created_at datetime NOT NULL,
-  updated_at datetime NOT NULL,
-  PRIMARY KEY  (id),
-  UNIQUE KEY uq_payment_ref (payment_ref),
-  UNIQUE KEY uq_webhook_event (gateway, webhook_event_id),
-  KEY idx_booking (booking_id),
-  KEY idx_gateway_order (gateway, gateway_order_id)
-) {$charset};",
-
             "CREATE TABLE {$prefix}ota_coupon_redemptions (
   id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
   coupon_post_id bigint(20) unsigned NOT NULL,

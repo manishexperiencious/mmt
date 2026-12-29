@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WanderTrip | India trip planner</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="site.css">
+<script defer src="planner.js"></script>
+</head>
+<body>
+<header class="ota-header">
+  <div class="ota-container ota-header-inner">
+    <a class="ota-logo" href="./"><span class="ota-logo-mark" aria-hidden="true">W</span>WanderTrip</a>
+    <a href="#ideas">Destinations ↓</a>
+  </div>
+</header>
+<main>
+  <section class="hero">
+    <div class="ota-container">
+      <strong>INDIA TRIP PLANNER</strong>
+      <h1>Where to next?</h1>
+      <p>Pick a place and get a day-by-day itinerary you can take offline.</p>
+    </div>
+  </section>
+  <div class="ota-container">
+    <form>
+      <label>Destination<select id="place"></select></label>
+      <label>Start date<input id="start" type="date" required></label>
+      <label>Duration<select id="days"><option value="2">2 days</option><option selected value="3">3 days</option><option value="4">4 days</option></select></label>
+      <button>Plan my trip →</button>
+    </form>
+    <section id="plan" hidden>
+      <h2 tabindex="-1"></h2>
+      <ol></ol>
+      <a download="WanderTrip.txt">Download itinerary ↓</a>
+    </section>
+    <section id="ideas">
+      <h2>Handpicked getaways</h2>
+      <div class="cards"></div>
+    </section>
+    <details><summary>Does my itinerary reserve anything?</summary>
+      <p>This is a suggested route. Arrange transport, accommodation and entry tickets directly with providers. Check opening days and local conditions before you go.</p>
+    </details>
+  </div>
+</main>
+<footer class="ota-container">WanderTrip &nbsp; · &nbsp; Your travel dates stay in this browser tab.</footer>
+</body>
+</html>
