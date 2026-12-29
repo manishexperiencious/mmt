@@ -1,0 +1,338 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--ota-font);
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ota-text);
+  background: var(--ota-bg);
+}
+
+.ota-container {
+  max-width: var(--ota-container);
+  margin: 0 auto;
+  padding-inline: 24px;
+}
+
+.ota-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Header */
+.ota-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: linear-gradient(90deg, var(--ota-navy) 0%, var(--ota-navy-mid) 100%);
+  color: #fff;
+  transition: background 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+}
+
+.ota-header.is-scrolled {
+  background: var(--ota-surface);
+  color: var(--ota-text);
+  box-shadow: var(--ota-shadow-md);
+}
+
+.ota-header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 68px;
+}
+
+.ota-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: inherit;
+  font-weight: 800;
+  font-size: 1.25rem;
+}
+
+.ota-logo-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: var(--ota-cta-red);
+  color: #fff;
+  font-size: 1.1rem;
+}
+
+.ota-utility-nav {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.ota-util-link {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: inherit;
+  font-size: 12px;
+  line-height: 1.2;
+}
+
+.ota-util-link span {
+  opacity: 0.78;
+}
+
+.ota-currency-select {
+  background: rgba(255, 255, 255, 0.14);
+  color: inherit;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: var(--ota-radius-input);
+  padding: 6px 10px;
+  font-weight: 600;
+}
+
+.ota-header.is-scrolled .ota-currency-select {
+  background: var(--ota-bg);
+  border-color: var(--ota-border);
+}
+
+.ota-auth-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 9px 16px;
+  border-radius: var(--ota-radius-pill);
+  background: linear-gradient(90deg, var(--ota-primary) 0%, #2aa6ff 100%);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.ota-menu-toggle {
+  display: none;
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: var(--ota-radius-input);
+  background: transparent;
+  color: inherit;
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+
+/* Hero & Sections */
+.ota-hero-band {
+  padding: 28px 0 56px;
+  background: linear-gradient(180deg, var(--ota-navy) 0%, var(--ota-navy-mid) 72%, var(--ota-bg) 72%, var(--ota-bg) 100%);
+}
+
+.ota-section {
+  padding-block: 14px;
+}
+
+.ota-card {
+  background: var(--ota-surface);
+  border-radius: var(--ota-radius-card);
+  box-shadow: var(--ota-shadow-sm);
+}
+
+.ota-section-card {
+  padding: 24px;
+}
+
+.ota-search-placeholder {
+  padding: 32px;
+  box-shadow: var(--ota-shadow-hero);
+  border-radius: var(--ota-radius-hero);
+}
+
+.ota-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.ota-section-card h2 {
+  margin: 0 0 12px;
+  font-size: clamp(1.3rem, 2vw, 1.7rem);
+  font-weight: 700;
+  color: var(--ota-navy);
+}
+
+.ota-section-head h2 {
+  margin: 0;
+}
+
+.ota-view-all {
+  color: var(--ota-primary);
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.ota-pill-strip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 12px 16px;
+  background: var(--ota-surface);
+  border-radius: var(--ota-radius-pill);
+  box-shadow: var(--ota-shadow-md);
+}
+
+.ota-explore-pill {
+  padding: 8px 16px;
+  border-radius: var(--ota-radius-pill);
+  border: 1px solid var(--ota-border);
+  text-decoration: none;
+  color: var(--ota-text);
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.ota-explore-pill:hover,
+.ota-explore-pill:focus-visible {
+  background: var(--ota-surface-tint);
+  border-color: var(--ota-primary);
+  color: var(--ota-primary-dark);
+}
+
+.ota-breadcrumbs {
+  padding-block: 14px;
+  font-size: 13px;
+  color: var(--ota-text-muted);
+}
+
+.ota-breadcrumbs a {
+  color: var(--ota-primary);
+  text-decoration: none;
+}
+
+/* Footer */
+.ota-footer {
+  margin-top: 32px;
+  background: var(--ota-navy);
+  color: #e4ebf5;
+  padding-top: 40px;
+}
+
+.ota-footer-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  padding-bottom: 32px;
+}
+
+.ota-footer h3 {
+  margin: 0 0 12px;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #fff;
+}
+
+.ota-footer ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ota-footer li {
+  margin-bottom: 8px;
+}
+
+.ota-footer a {
+  color: #b8c7dc;
+  text-decoration: none;
+  font-size: 13px;
+}
+
+.ota-footer a:hover {
+  color: #fff;
+}
+
+.ota-footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 18px 0;
+  font-size: 12px;
+  color: #a8b9d0;
+}
+
+.ota-footer-bottom p {
+  margin: 4px 0;
+}
+
+/* Mobile drawer & bottom nav */
+.ota-mobile-drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(4, 20, 43, 0.56);
+}
+
+.ota-drawer-panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: min(300px, 85vw);
+  height: 100%;
+  background: var(--ota-surface);
+  color: var(--ota-text);
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.ota-drawer-close {
+  float: right;
+  min-width: 44px;
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  font-size: 1.75rem;
+  cursor: pointer;
+}
+
+.ota-drawer-links {
+  list-style: none;
+  padding: 44px 0 0;
+  margin: 0;
+}
+
+.ota-drawer-links a {
+  display: block;
+  padding: 12px 4px;
+  border-bottom: 1px solid var(--ota-border);
+  text-decoration: none;
+  color: var(--ota-text);
+  font-weight: 600;
+}
+
+.ota-mobile-bottom-nav {
+  display: none;
+}
+
+/* Focus & Reduced Motion */
+:focus-visible {
+  outline: 2px solid var(--ota-primary);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,1429 @@
+/**
+    Travelfic Customizer CSS
+    Author: Travelfic
+*/
+
+/* Travelfic Customizer Variables */
+:root {
+    --tf-primary: #2271b1;
+    --tf-white: #fff;
+    --tf-light: #f5f5f5;
+    --tf-base-font: 16px;
+    --tf-heading: #000000;
+    --tf-border: #D1D5DB;
+    --tf-text: #334155;
+    --tf-gray: #666;
+    --tf-gray-light: #ddd;
+    --tf-gray-dark: #9CA3AF;
+    --tf-black: #000000;
+    --tf-ghost-white: #F5FCFF
+}
+
+
+/* Travelfic Customizer Reset */
+#customize-controls .customize-info,
+#customize-controls .customize-info.section-meta,
+.customize-section-description-container,
+#customize-control-travelfic_customizer_settings_page_sidebar_title,
+#customize-control-travelfic_customizer_settings_sidebar_title,
+#customize-control-travelfic_customizer_settings_stiky_header_blur .customize-control-title,
+#customize-control-travelfic_customizer_settings_scroll_to_top_size .customize-control-title,
+#customize-control-travelfic_customizer_settings_blog_sidebar_title,
+#customize-control-travelfic_customizer_settings_button_primary_shadow_blur .customize-control-title,
+#customize-control-travelfic_customizer_settings_button_primary_shadow_horizontal .customize-control-title,
+#customize-control-travelfic_customizer_settings_button_primary_shadow_vertical .customize-control-title,
+#customize-control-kirki_tabs_travelfic_customizer_header,
+#customize-control-kirki_tabs_travelfic_customizer_header .kirki-tab-menu,
+#customize-control-travelfic_customizer_settings_sticky_background_blur_before_separator_line {
+    margin: 0;
+}
+
+.customize-control .customize-control-title {
+    margin-bottom: 16px;
+    line-height: 1;
+    color: var(--tf-heading);
+}
+
+form.wp-full-overlay-sidebar {
+    min-width: 360px;
+    max-width: 360px;
+}
+
+.kirki-react-select__control,
+.switch-label,
+.kirki-react-select-container {
+    cursor: pointer;
+}
+
+
+.d-flex {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.justify-content-between {
+    justify-content: space-between;
+}
+
+.tf-mb-2 {
+    margin-bottom: 2px;
+}
+
+.tf-mt-32 {
+    margin-top: 32px;
+}
+
+.tf-mb-32 {
+    margin-bottom: 32px;
+}
+
+.tf-my-24,
+#customize-control-travelfic_customizer_settings_site_logo {
+    margin: 24px 0;
+}
+
+.tf-mt-24 {
+    margin-top: 24px;
+}
+
+.tf-mb-24,
+#customize-control-travelfic_customizer_settings_tf_blog_header_img,
+#customize-control-travelfic_customizer_settings_header_width,
+#customize-control-travelfic_customizer_settings_blog_banner,
+#customize-control-travelfic_customizer_settings_blog_head,
+#customize-control-travelfic_customizer_settings_button_primary_box_shadow,
+#customize-control-travelfic_customizer_settings_footer_bottom_head,
+#customize-control-travelfic_customizer_settings_footer_menu_label_1,
+#customize-control-travelfic_customizer_settings_footer_menu_label_2,
+#customize-control-travelfic_customizer_settings_footer_3_bg_image,
+#customize-control-travelfic_customizer_settings_header_design_select,
+#customize-control-travelfic_customizer_settings_transparent_header,
+#customize-control-travelfic_customizer_settings_trasnparent_logo,
+#customize-control-travelfic_customizer_settings_sticky_logo,
+#customize-control-travelfic_customizer_settings_design_settings_head,
+#customize-control-travelfic_customizer_settings_header_submenu_head,
+#customize-control-travelfic_customizer_settings_transparent_header_head,
+#customize-control-travelfic_customizer_settings_header_topbar_color,
+#customize-control-travelfic_customizer_settings_header_topbar_head,
+#customize-control-travelfic_customizer_settings_button_primary_design_box_shadow_head,
+#customize-control-travelfic_customizer_settings_normal_header,
+#sub-accordion-section-woocommerce_store_notice .section-meta,
+#sub-accordion-section-woocommerce_product_catalog .section-meta,
+#customize-control-travelfic_customizer_settings_header_transparent_logo_redirect,
+#customize-control-travelfic_customizer_settings_logo_width-desktop,
+#customize-control-travelfic_customizer_settings_logo_width-tablet,
+#customize-control-travelfic_customizer_settings_logo_width-mobile,
+#customize-control-travelfic_customizer_settings_stiky_header,
+#customize-control-travelfic_customizer_settings_typography_preset,
+#customize-control-travelfic_customizer_settings_color_palette {
+    margin-bottom: 24px;
+}
+
+.tf-mt-20 {
+    margin-top: 20px;
+}
+
+.tf-mb-20,
+#customize-control-travelfic_customizer_settings_button_primary_shadow_color {
+    margin-bottom: 20px;
+}
+
+.tf-mb-14 {
+    margin-bottom: 14px;
+}
+
+.tf-mb-12 {
+    margin-bottom: 12px;
+}
+
+.tf-mt-12{
+    margin-top: 12px;
+}
+
+.tf-pt-12 {
+    padding-top: 12px;
+}
+
+.tf-pb-12 {
+    padding-bottom: 12px;
+}
+
+.tf-pt-20 {
+    padding-top: 20px;
+}
+
+.tf-pb-24 {
+    padding-bottom: 24px;
+}
+
+.tf-pt-24 {
+    padding-top: 24px;
+}
+
+.border-dashed {
+    border: 1px dashed var(--tf-border);
+}
+
+.border-dashed.border-bottom {
+    border: 0;
+    border-bottom: 1px dashed var(--tf-border);
+}
+
+.customize-control-kirki-input-slider .kirki-control-form .kirki-control-reset,
+.customize-control-kirki-slider .kirki-control-form .kirki-control-reset {
+    opacity: 1;
+}
+
+#customize-theme-controls .customize-pane-child.accordion-section-content {
+    padding: 12px 24px 25px;
+}
+
+.customize-section-title {
+    margin: -12px -26px 0;
+}
+
+#customize-controls .wp-full-overlay-sidebar-content::-webkit-scrollbar {
+    width: 5px;
+}
+
+#customize-controls .wp-full-overlay-sidebar-content::-webkit-scrollbar-track {
+    background: var(--tf-gray-light);
+}
+
+.customize-control-title {
+    font-weight: 400;
+}
+
+.tf-customizer-subtitle {
+    font-size: 14px;
+    color: var(--tf-heading);
+}
+
+li.kirki-group-item.kirki-group-end:hover::after {
+    height: auto;
+}
+
+.customize-control-kirki-react-colorful.kirki-group-start[data-kirki-parent-control-type=kirki-multicolor] {
+    margin-right: 0;
+}
+
+.customize-control-kirki-react-colorful.kirki-group-end[data-kirki-parent-control-type=kirki-multicolor] .kirki-control-reset {
+    top: 6px;
+    right: 36px;
+}
+
+.customize-control-kirki-react-colorful.kirki-group-start[data-kirki-parent-control-type=kirki-multicolor] .kirki-control-reset {
+    top: 6px;
+    right: -18px;
+}
+
+.wp-full-overlay-sidebar-content .customize-control-has-small-gap {
+    margin-top: 10px;
+    width: auto;
+    float: left;
+}
+
+.wp-full-overlay-sidebar-content .customize-control-has-small-gap.customize-control-kirki-responsive {
+    width: 100%;
+    margin-top: 0;
+    margin-bottom: 16px;
+}
+
+.wp-full-overlay-sidebar-content .customize-control-kirki-margin .kirki-control-left-col,
+.wp-full-overlay-sidebar-content .customize-control-kirki-padding .kirki-control-left-col {
+    width: 100%;
+}
+
+.wp-full-overlay-sidebar-content .customize-control-kirki-margin .kirki-control-right-col,
+.wp-full-overlay-sidebar-content .customize-control-kirki-padding .kirki-control-right-col {
+    width: 8%;
+}
+
+.wp-full-overlay-sidebar-content .customize-control-kirki-margin .kirki-control-unit,
+.wp-full-overlay-sidebar-content .customize-control-kirki-padding .kirki-control-unit {
+    text-transform: uppercase;
+    top: 0;
+}
+
+.customize-control-kirki-margin .kirki-control-field .kirki-control-input,
+.customize-control-kirki-padding .kirki-control-field .kirki-control-input {
+    background-color: var(--tf-white);
+    border-radius: 3px;
+    border-color: var(--tf-border);
+    font-size: 13px;
+    min-height: 34px;
+}
+
+.customize-control-kirki-margin .kirki-control-form .kirki-control-reset,
+.customize-control-kirki-padding .kirki-control-form .kirki-control-reset {
+    opacity: 1;
+    bottom: 36px;
+    right: 0;
+}
+
+.customize-control-kirki-tab .kirki-tab .kirki-tab-menu {
+    margin-bottom: 18px;
+}
+
+.wp-customizer .expanded .wp-full-overlay-footer {
+    width: calc(19% - 1px);
+    max-width: 100%;
+}
+
+.customize-control-kirki-react-colorful .kirki-control-form .kirki-control-cols {
+    align-items: center;
+}
+
+.customize-control-kirki-react-colorful .kirki-control-form .kirki-control-cols .customize-control-title {
+    margin-bottom: 0;
+}
+
+.customize-control-kirki-react-colorful .kirki-control-form .kirki-trigger-circle-wrapper {
+    top: 0;
+}
+
+/* switcher */
+.kirki-switch-control.kirki-switch {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.customize-control.customize-control-kirki-toggle .kirki-toggle {
+    align-items: center;
+}
+
+.kirki-switch-control.kirki-switch .customize-control-title,
+.customize-control-kirki-toggle .kirki-toggle .customize-control-title {
+    margin: 0;
+}
+
+.kirki-control-form .kirki-toggle-switch-input:checked+.kirki-toggle-switch-label:after {
+    background-color: var(--tf-white);
+    border-color: var(--tf-white);
+}
+
+.customize-control-kirki-switch .kirki-switch .kirki-control-form .toggle-off,
+.kirki-control-form .kirki-toggle-switch-input:checked+.kirki-toggle-switch-label .toggle-on {
+    display: none;
+}
+
+.kirki-control-form .kirki-toggle-switch-input:checked+.kirki-toggle-switch-label:before {
+    background-color: var(--tf-primary);
+    border-color: var(--tf-primary);
+}
+
+.customize-control-kirki-toggle .kirki-toggle {
+    align-items: center;
+}
+
+.customize-control-kirki-slider .kirki-control-cols {
+    position: relative;
+}
+
+.customize-control-kirki-input-slider .kirki-control-cols::after,
+.customize-control-kirki-slider .kirki-control-cols::after {
+    content: 'PX';
+    position: absolute;
+    right: -21px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--tf-gray);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+#customize-control-travelfic_customizer_settings_stiky_header_background_opacity .kirki-control-form .kirki-control-cols::after {
+    content: '%';
+}
+
+.customize-control-kirki-input-slider .kirki-control-cols::after,
+.customize-control-kirki-slider .kirki-control-cols::after {
+    top: -23px;
+    right: 22px;
+    transform: inherit;
+}
+
+a.tf-redirect-btn,
+a.tf-menu-redirect,
+a.tf-archive-redirect {
+    border: 1px dashed var(--tf-border);
+    background: var(--tf-light);
+    color: var(--tf-heading);
+    cursor: pointer;
+    box-shadow: none;
+    line-height: 42px;
+    font-size: 14px;
+    width: 100%;
+    display: block;
+    padding: 0 14px;
+    text-decoration: none;
+    transition: all .2s ease;
+}
+
+a.tf-redirect-btn:hover,
+a.tf-menu-redirect:hover,
+a.tf-archive-redirect:hover {
+    background-color: var(--tf-white);
+    color: var(--tf-primary);
+    border-style: solid;
+}
+
+/* tab menu */
+.kirki-tab .kirki-tab-menu-item a {
+    height: 43px;
+    background: var(--tf-white);
+    color: var(--tf-gray-dark);
+}
+
+.kirki-tab .kirki-tab-menu-item a:hover {
+    color: var(--tf-text);
+}
+
+.kirki-tab .kirki-tab-menu-item.is-active a {
+    color: var(--tf-primary);
+}
+
+/* Handle */
+#customize-controls .wp-full-overlay-sidebar-content::-webkit-scrollbar-thumb {
+    background: var(--tf-primary);
+    border-radius: 5px;
+}
+
+/* Handle on hover */
+#customize-controls .wp-full-overlay-sidebar-content::-webkit-scrollbar-thumb:hover {
+    background: var(--tf-primary);
+}
+
+/* Travelfic Customizer Separator */
+#accordion-section-travelfic_customizer_separator {
+    display: block !important;
+    margin-top: 15px;
+}
+
+#accordion-section-travelfic_customizer_separator>* {
+    display: none !important;
+}
+
+/* travelfic customizer heading */
+.customize-control .travelfic-customizer-heading,
+#customize-control-travelfic_customizer_settings_stiky_header .kirki-toggle-control,
+#customize-control-travelfic_customizer_settings_transparent_header .kirki-toggle-control {
+    display: block;
+    padding: 15px 24px;
+    margin: 0 -26px;
+    border: 1px solid var(--tf-border);
+    background-color: var(--tf-white);
+    color: var(--tf-heading);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    line-height: 1;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+}
+
+#customize-control-travelfic_customizer_settings_stiky_header .kirki-toggle-control .customize-control-title,
+#customize-control-travelfic_customizer_settings_transparent_header .kirki-toggle-control .customize-control-title {
+    font-weight: 500;
+    font-size: 12px;
+}
+
+#customize-control-travelfic_customizer_settings_stiky_header .kirki-control-form .kirki-toggle-switch-input:checked+.kirki-toggle-switch-label:before,
+#customize-control-travelfic_customizer_settings_transparent_header .kirki-control-form .kirki-toggle-switch-input:checked+.kirki-toggle-switch-label:before {
+    top: 1px;
+}
+
+#customize-control-travelfic_customizer_settings_stiky_header .kirki-control-form .kirki-toggle-switch-input:checked+.kirki-toggle-switch-label:after,
+#customize-control-travelfic_customizer_settings_transparent_header .kirki-control-form .kirki-toggle-switch-input:checked+.kirki-toggle-switch-label:after {
+    box-shadow: 0 2px 4px 0 rgba(72, 72, 72, .5);
+}
+
+.customize-control .travelfic-customizer-heading.tf-mb-12 {
+    margin-bottom: 12px;
+}
+.customize-control .travelfic-customizer-heading.tf-mt-12 {
+    margin-top: 12px;
+}
+
+#customize-control-travelfic_customizer_settings_normal_header .travelfic-customizer-heading {
+    border: 0;
+}
+
+/* Travelfic Customizer subtitle */
+.tf-customizer-subtitle-wrapper .tf-customizer-subtitle {
+    color: var(--tf-heading);
+    line-height: 27px;
+    font-size: 13px;
+}
+
+.tf-customizer-subtitle-wrapper .tf-edit {
+    padding: 4px;
+    background: var(--tf-white);
+    border-radius: 2px;
+    cursor: pointer;
+}
+
+.tf-customizer-subtitle-wrapper .tf-edit:hover {
+    color: var(--tf-primary);
+}
+
+#customize-control-travelfic_customizer_settings_page_width,
+#customize-control-travelfic_customizer_settings_enable_smooth_scroll,
+#customize-control-travelfic_customizer_settings_enable_scroll_to_top,
+#customize-control-custom_logo {
+    margin: 30px 0;
+}
+
+#customize-control-travelfic_customizer_settings_enable_scroll_to_top {
+    margin-top: 0;
+    margin-bottom: 12px;
+}
+
+#customize-control-travelfic_customizer_settings_heading_font_head,
+#customize-control-blogdescription,
+#customize-control-blogname {
+    margin-bottom: 30px;
+}
+
+.customize-section-title-nav_menus-heading,
+#customize-control-sidebars_widgets-tf-sidebar,
+#customize-control-sidebars_widgets-footer_widgets {
+    margin-top: 30px;
+}
+
+#customize-control-travelfic_customizer_settings_stiky_header_bg_color {
+    margin-bottom: 24px;
+    margin-top: 12px;
+}
+
+#input_travelfic_customizer_settings_color_palette {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    row-gap: 14px;
+    column-gap: 8px;
+    justify-content: space-between;
+}
+
+
+/* typography presets */
+#customize-control-travelfic_customizer_settings_typography_preset,
+#customize-control-travelfic_customizer_settings_button_primary_preset{
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+}
+
+#customize-control-travelfic_customizer_settings_button_primary_preset .customize-control-title{
+    grid-column: 1 / -1; 
+    margin: 0;
+}
+#customize-control-custom_logo,
+#customize-control-travelfic_customizer_settings_color_palette .customize-control-title,
+#customize-control-travelfic_customizer_settings_typography_preset .customize-control-title{
+    display: none;
+}
+#customize-control-travelfic_customizer_settings_typography_preset,
+#customize-control-travelfic_customizer_settings_button_primary_preset{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+}
+#customize-control-travelfic_customizer_settings_typography_preset label,
+#customize-control-travelfic_customizer_settings_button_primary_preset label {
+    padding: 8px 24px;
+    font-size: 14px;
+    border: 1px solid transparent;
+    background-color: var(--tf-black);
+    color: var(--tf-white);
+    border-radius: 0;
+    line-height: 1;
+    margin: 0;
+    cursor: pointer;
+    transition: all 0.3s ease-in-out;
+}
+#customize-control-travelfic_customizer_settings_typography_preset label{
+    padding: 8px 12px;
+    position: relative;
+    background-color: transparent;
+    border-radius: 4px;
+    border-color: var(--tf-black);
+    color: var(--tf-black);
+    font-size: 24px;
+    font-weight: 700;
+}
+#customize-control-travelfic_customizer_settings_typography_preset label::after{
+    content: 'Font Family';
+    position: relative;
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 400;
+}
+#customize-control-travelfic_customizer_settings_typography_preset label:hover{
+    border-color: var(--tf-primary);
+    color: var(--tf-primary);
+}
+#customize-control-travelfic_customizer_settings_typography_preset label:has(input[type="radio"]:checked){
+    border-color: var(--tf-primary);
+    color: var(--tf-primary);
+    background-color: var(--tf-ghost-white);
+}
+#customize-control-travelfic_customizer_settings_typography_preset input[type="radio"], 
+#customize-control-travelfic_customizer_settings_button_primary_preset input[type="radio"]{
+    display: none;
+}
+
+/* container preset */
+#input_travelfic_customizer_settings_page_width,
+#input_travelfic_customizer_settings_header_width,
+#input_travelfic_customizer_settings_header_design_select,
+#input_travelfic_customizer_settings_footer_width,
+#input_travelfic_customizer_settings_footer_design_select {
+    justify-content: space-between;
+    gap: 16px;
+}
+
+#input_travelfic_customizer_settings_header_design_select,
+#input_travelfic_customizer_settings_footer_design_select {
+    display: block
+}
+
+#input_travelfic_customizer_settings_page_width label,
+#input_travelfic_customizer_settings_header_width label,
+#input_travelfic_customizer_settings_footer_width label,
+#input_travelfic_customizer_settings_footer_design_select label,
+#input_travelfic_customizer_settings_header_design_select label {
+    border: 1px solid var(--tf-border);
+    border-radius: 4px;
+    padding: 16px 16px 0;
+    cursor: pointer;
+    position: relative;
+    flex: 1;
+}
+#input_travelfic_customizer_settings_page_width label img{
+    height: 100%;
+}
+#input_travelfic_customizer_settings_header_design_select label,
+#input_travelfic_customizer_settings_footer_design_select label {
+    padding: 8px;
+    min-height: inherit;
+    display: flex;
+    margin-bottom: 12px;
+}
+
+#input_travelfic_customizer_settings_header_design_select label:last-child,
+#input_travelfic_customizer_settings_footer_design_select label:last-child{
+    margin-bottom: 0;
+}
+
+#input_travelfic_customizer_settings_page_width label::after,
+#input_travelfic_customizer_settings_header_width label::after,
+#input_travelfic_customizer_settings_footer_width label::after,
+#customize-control-travelfic_customizer_settings_typography_preset label::before,
+#input_travelfic_customizer_settings_header_design_select label::after,
+#input_travelfic_customizer_settings_footer_design_select label::after,
+li.kirki-group-item.kirki-group-end::after,
+li.kirki-group-item.kirki-group-start::after,
+#input_travelfic_customizer_settings_sidebar_preset label::after,
+#input_travelfic_customizer_settings_page_sidebar label::after,
+#input_travelfic_customizer_settings_blog_sidebar label::after,
+#input_travelfic_customizer_settings_archive_sidebar label::after,
+#input_travelfic_customizer_settings_single_sidebar label::after,
+.font_transform-section .buttonset label::after,
+.font_decoration-section .buttonset label::after {
+    content: '';
+    position: absolute;
+    min-width: 7em;
+    max-width: 13em;
+    padding: 6px;
+    border-radius: .3ch;
+    box-shadow: 0 1em 2em -.5em rgba(0, 0, 0, .35);
+    background: var(--tf-heading);
+    color: var(--tf-white);
+    z-index: 9;
+    bottom: calc(100% + 5px);
+    text-align: center;
+    animation: tooltips-vert .3s ease-out forwards;
+    font-size: .9rem;
+    font-weight: 400;
+    line-height: 1.4;
+    left: 50%;
+    transform: translate(-50%, -.5em);
+    opacity: 0;
+    display: none;
+}
+
+#input_travelfic_customizer_settings_page_width label:hover::after,
+#input_travelfic_customizer_settings_header_width label:hover::after,
+#input_travelfic_customizer_settings_header_design_select label:hover::after,
+#input_travelfic_customizer_settings_footer_width label:hover::after,
+#customize-control-travelfic_customizer_settings_typography_preset label:hover::before,
+li.kirki-group-item.kirki-group-start:hover::after,
+li.kirki-group-item.kirki-group-end:hover::after,
+#input_travelfic_customizer_settings_sidebar_preset label:hover::after,
+#input_travelfic_customizer_settings_page_sidebar label:hover::after,
+#input_travelfic_customizer_settings_blog_sidebar label:hover::after,
+#input_travelfic_customizer_settings_archive_sidebar label:hover::after,
+#input_travelfic_customizer_settings_single_sidebar label:hover::after,
+#input_travelfic_customizer_settings_footer_design_select label:hover::after,
+.font_transform-section .buttonset label:hover::after,
+.font_decoration-section .buttonset label:hover::after {
+    opacity: 1;
+    display: block;
+}
+
+#input_travelfic_customizer_settings_page_width .travelfic_customizer_settings_page_widthdefault::after,
+#input_travelfic_customizer_settings_header_width .travelfic_customizer_settings_header_widthdefault::after,
+#input_travelfic_customizer_settings_footer_width .travelfic_customizer_settings_footer_widthdefault::after {
+    content: "Container";
+}
+
+#input_travelfic_customizer_settings_page_width .travelfic_customizer_settings_page_widthfull::after,
+#input_travelfic_customizer_settings_header_width .travelfic_customizer_settings_header_widthfull::after,
+#input_travelfic_customizer_settings_footer_width .travelfic_customizer_settings_footer_widthfull::after {
+    content: "Full Width";
+}
+
+#input_travelfic_customizer_settings_sidebar_preset label.travelfic_customizer_settings_sidebar_presetleft::after,
+#input_travelfic_customizer_settings_page_sidebar label.travelfic_customizer_settings_page_sidebarleft::after,
+#input_travelfic_customizer_settings_blog_sidebar label.travelfic_customizer_settings_blog_sidebarleft::after,
+#input_travelfic_customizer_settings_archive_sidebar label.travelfic_customizer_settings_archive_sidebarleft::after,
+#input_travelfic_customizer_settings_single_sidebar label.travelfic_customizer_settings_single_sidebarleft::after {
+    content: "Left";
+}
+
+#input_travelfic_customizer_settings_sidebar_preset label.travelfic_customizer_settings_sidebar_presetright::after,
+#input_travelfic_customizer_settings_page_sidebar label.travelfic_customizer_settings_page_sidebarright::after,
+#input_travelfic_customizer_settings_blog_sidebar label.travelfic_customizer_settings_blog_sidebarright::after,
+#input_travelfic_customizer_settings_archive_sidebar label.travelfic_customizer_settings_archive_sidebarright::after,
+#input_travelfic_customizer_settings_single_sidebar label.travelfic_customizer_settings_single_sidebarright::after {
+    content: "Right";
+}
+
+#input_travelfic_customizer_settings_sidebar_preset label.travelfic_customizer_settings_sidebar_presetnone::after,
+#input_travelfic_customizer_settings_page_sidebar label.travelfic_customizer_settings_page_sidebarnone::after,
+#input_travelfic_customizer_settings_blog_sidebar label.travelfic_customizer_settings_blog_sidebarnone::after,
+#input_travelfic_customizer_settings_archive_sidebar label.travelfic_customizer_settings_archive_sidebarnone::after,
+#input_travelfic_customizer_settings_single_sidebar label.travelfic_customizer_settings_single_sidebarnone::after {
+    content: "None";
+}
+
+#input_travelfic_customizer_settings_footer_design_select .travelfic_customizer_settings_footer_design_selectdesign1::after,
+#input_travelfic_customizer_settings_header_design_select .travelfic_customizer_settings_header_design_selectdesign1::after {
+    content: "Design 1";
+}
+
+#input_travelfic_customizer_settings_header_design_select .travelfic_customizer_settings_header_design_selectdesign2::after,
+#input_travelfic_customizer_settings_footer_design_select .travelfic_customizer_settings_footer_design_selectdesign2::after {
+    content: "Design 2";
+}
+
+#input_travelfic_customizer_settings_header_design_select .travelfic_customizer_settings_header_design_selectdesign3::after,
+#input_travelfic_customizer_settings_footer_design_select .travelfic_customizer_settings_footer_design_selectdesign3::after {
+    content: "Design 3";
+}
+
+#input_travelfic_customizer_settings_header_design_select .travelfic_customizer_settings_header_design_selectdesign4::after,
+#input_travelfic_customizer_settings_footer_design_select .travelfic_customizer_settings_footer_design_selectdesign4::after {
+    content: "Design 4";
+}
+
+
+#input_travelfic_customizer_settings_header_design_select label img,
+#input_travelfic_customizer_settings_footer_design_select label img {
+    padding: 0;
+    height: 100%;
+    width: 100%;
+}
+
+li.kirki-group-item.kirki-group-start::after {
+    content: 'Hover';
+}
+
+li.kirki-group-item.kirki-group-end::after {
+    content: 'Normal';
+}
+
+#sub-accordion-section-travelfic_customizer_scroll_to_top .kirki-group-item.kirki-group-end:after {
+    height: auto;
+}
+
+
+@keyframes tooltips-vert {
+    100% {
+        opacity: .9;
+        transform: translate(-50%, 0);
+    }
+}
+
+#input_travelfic_customizer_settings_page_width input:checked+label,
+#input_travelfic_customizer_settings_footer_width input:checked+label,
+#input_travelfic_customizer_settings_header_design_select input:checked+label,
+#input_travelfic_customizer_settings_footer_design_select input:checked+label {
+    border-color: var(--tf-primary);
+    background-color: var(--tf-ghost-white);
+}
+
+#input_travelfic_customizer_settings_page_width input:checked+label img,
+#input_travelfic_customizer_settings_footer_width input:checked+label img,
+#input_travelfic_customizer_settings_header_design_select input:checked+label img,
+#input_travelfic_customizer_settings_footer_design_select input:checked+label img {
+    box-shadow: none;
+    border: 0;
+}
+#input_travelfic_customizer_settings_page_width input:checked+label img{
+    box-shadow: 0px 4px 16px 0px rgba(0, 41, 59, 0.08);
+}
+
+
+#customize-control-travelfic_customizer_settings_typography_preset label:nth-child(3)::before {
+    content: "Cormorant Garamond / Josefin Sans";
+    min-width: 10em;
+}
+#customize-control-travelfic_customizer_settings_typography_preset label:nth-child(4)::before {
+    content: "Brygada 1918 / Ubuntu";
+}
+#customize-control-travelfic_customizer_settings_typography_preset label:nth-child(5)::before {
+    content: "Playfair Display / Rubik";
+}
+#customize-control-travelfic_customizer_settings_typography_preset label:nth-child(6)::before {
+    content: "Inter / Inter";
+}
+#customize-control-travelfic_customizer_settings_typography_preset label:nth-child(7)::before {
+    content: "Chivo / Lora";
+}
+#customize-control-travelfic_customizer_settings_typography_preset label:nth-child(8)::before {
+    content: "Manrope / Work Sans";
+}
+
+#customize-control-travelfic_customizer_settings_typography_preset label:nth-child(3) {
+    font-family: "Cormorant Garamond", serif;
+}
+#customize-control-travelfic_customizer_settings_typography_preset label:nth-child(4) {
+    font-family: "Brygada 1918", serif;
+}
+#customize-control-travelfic_customizer_settings_typography_preset label:nth-child(5) {
+    font-family: "Playfair Display", serif;
+}
+#customize-control-travelfic_customizer_settings_typography_preset label:nth-child(6) {
+    font-family: "Inter", sans-serif;
+}
+#customize-control-travelfic_customizer_settings_typography_preset label:nth-child(7) {
+    font-family: "Chivo", sans-serif;
+}
+#customize-control-travelfic_customizer_settings_typography_preset label:nth-child(8) {
+    font-family: "Manrope", sans-serif;
+}
+
+#customize-control-travelfic_customizer_settings_typography_preset label:nth-child(3)::after {
+    font-family: "Josefin Sans";
+}
+
+#customize-control-travelfic_customizer_settings_typography_preset label:nth-child(4)::after {
+    font-family: "Ubuntu", serif;
+}
+
+#customize-control-travelfic_customizer_settings_typography_preset label:nth-child(5)::after {
+    font-family: "Rubik", serif;
+}
+
+#customize-control-travelfic_customizer_settings_typography_preset label:nth-child(6)::after {
+    font-family: "Inter", sans-serif;
+}
+
+#customize-control-travelfic_customizer_settings_typography_preset label:nth-child(7)::after {
+    font-family: "Lora", sans-serif;
+}
+
+#customize-control-travelfic_customizer_settings_typography_preset label:nth-child(8)::after {
+    font-family: "Work Sans", sans-serif;
+}
+
+.font_transform-section .buttonset label:nth-child(2)::after {
+    content: 'Default';
+}
+
+.font_transform-section .buttonset label:nth-child(4)::after {
+    content: 'Lowercase';
+}
+
+.font_transform-section .buttonset label:nth-child(6)::after {
+    content: 'Capitalize';
+}
+
+.font_transform-section .buttonset label:nth-child(8)::after {
+    content: 'Uppercase';
+}
+
+.font_decoration-section .buttonset label:nth-child(2)::after {
+    content: 'Default';
+}
+.font_decoration-section .buttonset label:nth-child(4)::after {
+    content: 'Italic';
+}
+
+.font_decoration-section .buttonset label:nth-child(6)::after {
+    content: 'Underline';
+}
+
+.font_decoration-section .buttonset label:nth-child(8)::after {
+    content: 'Line-through';
+}
+
+/* global colors */
+#input_travelfic_customizer_settings_color_palette {
+    row-gap: 16px;
+    column-gap: 16px;
+}
+
+#input_travelfic_customizer_settings_color_palette label {
+    width: calc(50% - 8px);
+    margin-bottom: 0;
+    border: 0;
+    position: relative;
+    height: 78px;
+    background: var(--tf-white);
+    cursor: pointer;
+    border-radius: 3px;
+}
+
+.customize-control-kirki-palette input[type=radio]:checked+label {
+    box-shadow: 0 0 0 1px #334155;
+}
+
+
+#input_travelfic_customizer_settings_color_palette label::after {
+    content: 'Style 1';
+    position: absolute;
+    bottom: 4px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: var(--tf-white);
+    color: var(--tf-gray-light);
+    line-height: 22px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+}
+
+#input_travelfic_customizer_settings_color_palette input[type=radio]:checked+label::after {
+    color: var(--tf-text);
+}
+
+#input_travelfic_customizer_settings_color_palette label[for="travelfic_customizer_settings_color_palettedesign-2"]::after {
+    content: 'Style 2';
+}
+
+#input_travelfic_customizer_settings_color_palette label[for="travelfic_customizer_settings_color_palettedesign-3"]::after {
+    content: 'Style 3';
+}
+
+#input_travelfic_customizer_settings_color_palette label[for="travelfic_customizer_settings_color_palettedesign-4"]::after {
+    content: 'Style 4';
+}
+
+#input_travelfic_customizer_settings_color_palette label[for="travelfic_customizer_settings_color_palettecustom"]::after {
+    content: 'Custom';
+}
+
+#input_travelfic_customizer_settings_color_palette label span {
+    height: 48px;
+}
+
+#input_travelfic_customizer_settings_color_palette label span:first-child {
+    border-top-left-radius: 3px;
+}
+
+#input_travelfic_customizer_settings_color_palette label span:last-child {
+    border-top-right-radius: 3px;
+}
+
+#input_travelfic_customizer_settings_color_palette label span:hover {
+    font-size: 0;
+    line-height: 0;
+    min-width: auto;
+    padding: 0;
+    flex-grow: 1;
+}
+
+/* Popup */
+.travelfic-customizer-popup {
+    position: absolute;
+    -webkit-box-shadow: 0 2px 15px rgba(0, 0, 0, .3);
+    box-shadow: 0 2px 15px rgba(0, 0, 0, .3);
+    -webkit-border-radius: 3px;
+    border-radius: 3px;
+    left: 0px;
+    right: 0;
+    z-index: 8;
+    background-color: var(--tf-white);
+    margin-bottom: 20px;
+    margin-top: 0;
+    padding: 20px 16px 16px;
+    top: -3px;
+}
+
+.travelfic-customizer-popup .tf-clear-typography-popup {
+    background: var(--tf-light);
+    border: 0;
+    position: absolute;
+    right: 16px;
+    top: 12px;
+    padding: 1px 11px;
+    font-size: 12px;
+    min-height: auto;
+    transition: all .2s ease;
+    border-radius: 2px;
+}
+
+.travelfic-customizer-popup .tf-clear-typography-popup:hover,
+.travelfic-customizer-popup .tf-clear-typography-popup:focus,
+.travelfic-customizer-popup .tf-clear-typography-popup:active,
+.travelfic-customizer-popup .tf-clear-typography-popup:visited {
+    background: var(--tf-primary);
+    color: var(--tf-white);
+}
+
+.travelfic-body-font-wrapper .travelfic-customizer-popup {
+    top: -28px;
+}
+
+.travelfic-customizer-popup::before {
+    content: '';
+    position: absolute;
+    top: -17px;
+    right: 8px;
+    border: 9px solid transparent;
+    border-bottom-color: var(--tf-white);
+    pointer-events: none;
+}
+
+.font_transform-section,
+.font_decoration-section {
+    width: 100%;
+}
+
+.wp-customizer .customize-control-kirki-radio-buttonset .buttonset .switch-label,
+.wp-customizer .customize-control-kirki-radio-buttonset .buttonset .switch-label {
+    border: 1px solid var(--tf-border);
+    background-color: var(--tf-white);
+    padding: .7em 1em;
+    position: relative;
+}
+
+.wp-customizer .customize-control-kirki-radio-buttonset .buttonset .switch-input:checked+.switch-label {
+    background-color: var(--tf-primary);
+    color: var(--tf-white);
+    border-color: var(--tf-primary);
+}
+
+.wp-customizer .font_transform-section .customize-control-kirki-radio-buttonset .buttonset>label:nth-child(4),
+.wp-customizer .font_decoration-section .customize-control-kirki-radio-buttonset .buttonset>label:nth-child(4),
+.wp-customizer .font_weight-section .customize-control-kirki-radio-buttonset .buttonset>label:nth-child(4),
+.wp-customizer .font_weight-section .customize-control-kirki-radio-buttonset .buttonset>label:nth-child(8),
+.wp-customizer #customize-control-travelfic_customizer_settings_scroll_to_top_display .buttonset>label:nth-child(4),
+#customize-control-travelfic_customizer_settings_page_banner .buttonset>label:nth-child(4),
+#customize-control-travelfic_customizer_settings_blog_banner .buttonset>label:nth-child(4),
+#customize-control-travelfic_customizer_settings_archive_banner .buttonset>label:nth-child(4),
+#customize-control-travelfic_customizer_settings_transparent_showing .buttonset>label:nth-child(4),
+#customize-control-travelfic_customizer_settings_stiky_header_show_on .buttonset>label:nth-child(4) {
+    border-left: 0;
+    border-right: 0;
+}
+
+.wp-customizer .font_transform-section .customize-control-kirki-radio-buttonset .buttonset>label:nth-child(6),
+.wp-customizer .font_decoration-section .customize-control-kirki-radio-buttonset .buttonset>label:nth-child(6){
+    border-right: 0;
+}
+
+.font_decoration-section .customize-control-kirki-radio-buttonset .buttonset>label:nth-child(4) {
+    font-style: italic;
+}
+
+.font_decoration-section .customize-control-kirki-radio-buttonset .buttonset>label:nth-child(6) {
+    text-decoration: underline;
+}
+
+.font_decoration-section .customize-control-kirki-radio-buttonset .buttonset>label:nth-child(8) {
+    text-decoration: line-through;
+}
+
+.travelfic-customizer-popup .customize-control {
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px dashed var(--tf-border);
+}
+
+.travelfic-customizer-popup .customize-control .customize-control-title {
+    margin-bottom: 10px;
+    line-height: 1;
+    margin-top: 3px;
+}
+
+.wp-full-overlay-sidebar .customize-control-kirki-input-slider .kirki-control-left-col,
+.wp-full-overlay-sidebar .customize-control-kirki-slider .kirki-control-left-col {
+    width: 80%;
+}
+
+.wp-full-overlay-sidebar .customize-control-kirki-input-slider .kirki-control-right-col,
+.wp-full-overlay-sidebar .customize-control-kirki-slider .kirki-control-right-col {
+    border: 1px solid var(--tf-border);
+    background-color: var(--tf-white);
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 2px;
+    width: 20%;
+}
+
+.wp-full-overlay-sidebar .customize-control-kirki-input-slider .kirki-control-right-col input:focus {
+    border: 0;
+    box-shadow: none;
+}
+
+.wp-full-overlay-sidebar .customize-control-kirki-input-slider .kirki-control-input-slider,
+.wp-full-overlay-sidebar .customize-control-kirki-slider .kirki-control-slider {
+    height: 4px;
+    background: rgb(221, 221, 221);
+}
+
+.kirki-control-form .kirki-toggle-switch-label:after {
+    background-color: var(--tf-white);
+}
+
+.kirki-control-form .kirki-toggle-switch-label:before {
+    background: rgb(221, 221, 221);
+    border: 0;
+}
+
+.wp-full-overlay-sidebar .customize-control-kirki-input-slider .kirki-control-input-slider::-webkit-slider-thumb,
+.wp-full-overlay-sidebar .customize-control-kirki-input-slider .kirki-control-input-slider::-webkit-slider-thumb:hover,
+.wp-full-overlay-sidebar .customize-control-kirki-slider .kirki-control-slider::-webkit-slider-thumb,
+.wp-full-overlay-sidebar .customize-control-kirki-slider .kirki-control-slider::-webkit-slider-thumb:hover {
+    background-color: var(--tf-primary);
+    border-color: var(--tf-primary);
+}
+
+.wp-full-overlay-sidebar .customize-control-kirki-input-slider .kirki-control-reset i,
+.wp-full-overlay-sidebar .customize-control-kirki-slider .kirki-control-reset i {
+    font-size: 13px;
+}
+
+.wp-full-overlay-sidebar .customize-control-kirki-input-slider .kirki-control-reset,
+.wp-full-overlay-sidebar .customize-control-kirki-slider .kirki-control-reset {
+    bottom: 38px;
+}
+
+.wp-full-overlay-sidebar .customize-control-kirki-input-slider .kirki-control-input {
+    background-color: #fff;
+    border: 0;
+    border-radius: 0;
+}
+
+.travelfic-customizer-popup .font_decoration-section li.customize-control,
+.travelfic-customizer-popup .font_line_height-section li.customize-control,
+.travelfic-customizer-popup .font_letter_space-section li.customize-control,
+.travelfic-customizer-popup .font_size-section li.customize-control {
+    padding-bottom: 0;
+    margin-bottom: 0;
+    border: 0;
+}
+
+.travelfic-customizer-popup .font_size-section li.customize-control {
+    margin-bottom: 16px;
+}
+
+.font_size-section .customize-control-kirki-input-slider .kirki-control-form {
+    margin-bottom: 0;
+}
+
+.travelfic-customizer-popup .font_line_height-section,
+#customize-control-travelfic_customizer_settings_scroll_icon_color,
+#customize-control-travelfic_customizer_settings_scroll_icon_background {
+    float: left;
+    width: auto;
+}
+
+.travelfic-customizer-popup .font_letter_space-section,
+.customize-control-kirki-react-colorful[data-kirki-parent-control-type=kirki-multicolor] {
+    float: right;
+}
+
+#sub-accordion-section-travelfic_customizer_scroll_to_top .customize-control-kirki-react-colorful[data-kirki-parent-control-type=kirki-multicolor] {
+    margin-bottom: 0;
+    margin-right: 0;
+}
+
+#sub-accordion-section-travelfic_customizer_scroll_to_top .kirki-group-item.kirki-group-start {
+    margin-left: 8px;
+}
+
+
+.customize-control-kirki-react-colorful .kirki-label-tooltip {
+    display: none;
+}
+
+.travelfic-customizer-popup input[type="number"] {
+    position: relative;
+    display: flex;
+    align-items: center;
+    background: var(--tf-white);
+    max-width: 120px;
+    width: 100%;
+    border: 1px solid var(--tf-border);
+    border-radius: 3px;
+    padding: 0 3px;
+    min-height: 34px;
+    padding-left: 28px;
+    font-size: 14px;
+    line-height: 2;
+}
+
+
+.travelfic-customizer-popup input[type="number"]::-webkit-inner-spin-button,
+.travelfic-customizer-popup input[type="number"]::-webkit-outer-spin-button {
+    opacity: 1 !important;
+    display: block !important;
+}
+
+.travelfic-customizer-popup .kirki-control-form {
+    position: relative;
+}
+
+.travelfic-customizer-popup .font_line_height-section .kirki-control-form::before,
+.travelfic-customizer-popup .font_letter_space-section .kirki-control-form::before {
+    content: '';
+    position: absolute;
+    left: 3px;
+    width: 19px;
+    height: 28px;
+    z-index: 1;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.travelfic-customizer-popup .font_line_height-section .kirki-control-form::before {
+    background: url('../img/customizer/font-line-height.svg') no-repeat center center;
+}
+
+.travelfic-customizer-popup .font_letter_space-section .kirki-control-form::before {
+    background: url('../img/customizer/font-letter-space.svg') no-repeat center center;
+}
+
+.travelfic-customizer-popup .section-divider .customize-control {
+    margin-bottom: 20px;
+}
+
+.travelfic-customizer-popup .section-divider .customize-control .customize-control-notifications-container {
+    display: none;
+}
+
+/* container customizer */
+#customize-control-travelfic_customizer_settings_container_title {
+    float: left;
+    width: max-content;
+    margin-top: 2px;
+}
+
+#customize-control-travelfic_customizer_settings_container_width {
+    float: right;
+    width: auto;
+    margin: 0;
+    clear: inline-end;
+    margin-top: -24px;
+}
+
+#customize-control-travelfic_customizer_settings_container_width .kirki-control-form {
+    position: relative;
+}
+
+.customize-control-kirki-input-slider .kirki-control-cols {
+    position: relative;
+}
+
+
+#customize-control-travelfic_customizer_settings_container_width input[type="number"] {
+    min-height: 35px;
+    border-color: var(--tf-border);
+    border-radius: 2px;
+}
+
+
+/* button preset */
+#customize-control-travelfic_customizer_settings_button_primary_preset label:nth-child(4) {
+    border-radius: 3px;
+}
+#customize-control-travelfic_customizer_settings_button_primary_preset label:nth-child(5) {
+    border-radius: 100px;
+}
+#customize-control-travelfic_customizer_settings_button_primary_preset label:nth-child(6) {
+    border-radius: 0;
+    background-color: transparent;
+    border-color: var(--tf-black);
+    color: var(--tf-black);
+}
+#customize-control-travelfic_customizer_settings_button_primary_preset label:nth-child(7) {
+    border-radius: 3px;
+    background-color: transparent;
+    border-color: var(--tf-black);
+    color: var(--tf-black);
+}
+#customize-control-travelfic_customizer_settings_button_primary_preset label:nth-child(8) {
+    border-radius: 100px;
+    background-color: transparent;
+    border-color: var(--tf-black);
+    color: var(--tf-black);
+}
+#customize-control-travelfic_customizer_settings_button_primary_preset label:hover{
+    background-color: var(--tf-primary);
+    color: var(--tf-white);
+    border-color: var(--tf-primary);
+}
+#customize-control-travelfic_customizer_settings_button_primary_preset label:nth-child(6):hover,
+#customize-control-travelfic_customizer_settings_button_primary_preset label:nth-child(7):hover,
+#customize-control-travelfic_customizer_settings_button_primary_preset label:nth-child(8):hover{
+    background-color: transparent;
+    color: var(--tf-primary);
+    border-color: var(--tf-primary);
+}
+
+#customize-control-travelfic_customizer_settings_button_primary_preset label:has(input[type="radio"]:checked) {
+    background: var(--tf-primary);
+    border-color: var(--tf-primary);
+}
+
+#customize-control-travelfic_customizer_settings_button_primary_preset label:nth-child(6):has(input[type="radio"]:checked), #customize-control-travelfic_customizer_settings_button_primary_preset label:nth-child(7):has(input[type="radio"]:checked), #customize-control-travelfic_customizer_settings_button_primary_preset label:nth-child(8):has(input[type="radio"]:checked) {
+    background-color: transparent;
+    color: var(--tf-primary);
+    border-color: var(--tf-primary);
+    box-shadow: rgb(38, 57, 77) -2px 7px 14px -12px;
+}
+
+/* footer */
+#customize-control-travelfic_customizer_settings_sidebar_preset,
+#customize-control-travelfic_customizer_settings_page_sidebar,
+#customize-control-travelfic_customizer_settings_single_sidebar {
+    margin-top: 30px;
+}
+
+/* sidebar */
+#input_travelfic_customizer_settings_sidebar_preset,
+#input_travelfic_customizer_settings_page_sidebar,
+#input_travelfic_customizer_settings_blog_sidebar,
+#input_travelfic_customizer_settings_archive_sidebar,
+#input_travelfic_customizer_settings_single_sidebar {
+    gap: 12px;
+}
+
+#input_travelfic_customizer_settings_sidebar_preset label,
+#input_travelfic_customizer_settings_page_sidebar label,
+#input_travelfic_customizer_settings_blog_sidebar label,
+#input_travelfic_customizer_settings_archive_sidebar label,
+#input_travelfic_customizer_settings_single_sidebar label {
+    flex-basis: calc(50% - 6px);
+    cursor: pointer;
+    padding: 12px 12px 0;
+    border: 1px solid var(--tf-border);
+    border-radius: 4px;
+}
+
+#input_travelfic_customizer_settings_sidebar_preset label img,
+#input_travelfic_customizer_settings_page_sidebar label img,
+#input_travelfic_customizer_settings_blog_sidebar label img,
+#input_travelfic_customizer_settings_archive_sidebar label img,
+#input_travelfic_customizer_settings_single_sidebar label img {
+    width: 100%;
+    height: 100%;
+    border-radius: 4px 4px 0px 0px;
+}
+
+#customize-control-travelfic_customizer_settings_sidebar_preset input:checked+label,
+#input_travelfic_customizer_settings_page_sidebar input:checked+label,
+#input_travelfic_customizer_settings_blog_sidebar input:checked+label,
+#input_travelfic_customizer_settings_archive_sidebar input:checked+label,
+#input_travelfic_customizer_settings_single_sidebar input:checked+label {
+    box-shadow: none;
+    border-color: var(--tf-primary);
+    background-color: var(--tf-ghost-white);
+
+}
+#customize-control-travelfic_customizer_settings_sidebar_preset input:checked+label img,
+#input_travelfic_customizer_settings_page_sidebar input:checked+label img,
+#input_travelfic_customizer_settings_blog_sidebar input:checked+label img,
+#input_travelfic_customizer_settings_archive_sidebar input:checked+label img,
+#input_travelfic_customizer_settings_single_sidebar input:checked+label img {
+    box-shadow: none;
+    border: 0;
+    box-shadow: 0px 4px 16px 0px rgba(0, 41, 59, 0.08);
+}
+/* kirki responsive device */
+.travelfic-customizer-popup .font_size-section .customize-control-kirki-responsive {
+    margin-top: 0;
+    width: 100%;
+}
+
+.travelfic-customizer-popup .customize-control-kirki-input-slider {
+    margin-bottom: 10px;
+}
+
+#customize-controls .customize-control-kirki-input-slider .kirki-control-form {
+    margin-bottom: 0;
+    margin-top: 15px;
+}
+
+#customize-controls .customize-control-kirki-responsive .customize-control-title {
+    margin-bottom: 0;
+    margin-top: 0;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#customize-controls .customize-control-kirki-responsive .kirki-responsive .kirki-device-buttons {
+    top: 0;
+    gap: 5px;
+}
+
+#customize-controls .customize-control-kirki-responsive .kirki-responsive .kirki-device-button {
+    width: 25px;
+    height: 25px;
+    background: var(--tf-white);
+
+    margin-right: 0;
+}
+
+#customize-controls .travelfic-customizer-popup .customize-control-kirki-responsive .kirki-responsive .kirki-device-button {
+    box-shadow: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px;
+}
+
+#customize-controls .customize-control-kirki-responsive .kirki-responsive .kirki-device-button:hover {
+    background-color: var(--tf-primary);
+    border-color: var(--tf-primary);
+    color: var(--tf-white);
+}
+
+#customize-controls .customize-control-kirki-responsive .kirki-responsive .kirki-device-button i {
+    width: 12px;
+    height: 12px;
+    font-size: 12px;
+}
+
+#customize-controls .customize-control-kirki-responsive .kirki-responsive .kirki-device-button.is-active {
+    background-color: var(--tf-primary);
+    border-color: var(--tf-primary);
+    color: var(--tf-white);
+}
+#customize-control-travelfic_customizer_settings_menu_redirect::after,
+#customize-control-travelfic_customizer_settings_header_transparent_logo_redirect::after,
+#customize-control-travelfic_customizer_settings_header_logo_redirect::after,
+#customize-control-travelfic_customizer_settings_archive_design_redirect::after
+ {
+    content: '\f345';
+    position: absolute;
+    right: 12px;
+    font-size: 1rem;
+    top: 50%;
+    font-family: "dashicons";
+    transform: translateY(-50%);
+}

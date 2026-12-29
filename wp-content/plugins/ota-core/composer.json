@@ -1,0 +1,17 @@
+{
+  "name": "wandertrip/ota-core",
+  "description": "Core CMS, database schema, adapters, and REST API plugin for the MMT-style WordPress OTA platform.",
+  "type": "wordpress-plugin",
+  "license": "GPL-2.0-or-later",
+  "require": {
+    "php": ">=8.1"
+  },
+  "suggest": {
+    "dompdf/dompdf": "Optional server-side PDF rendering for downloadable e-ticket/GST invoice vouchers"
+  },
+  "autoload": {
+    "psr-4": {
+      "OtaCore\\": "src/"
+    }
+  }
+}

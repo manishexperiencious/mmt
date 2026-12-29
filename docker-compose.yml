@@ -1,0 +1,98 @@
+version: '3.8'
+
+services:
+  wordpress:
+    image: wordpress:php8.2-apache
+    container_name: ota-wordpress
+    ports:
+      - "8080:80"
+    environment:
+      WORDPRESS_DB_HOST: mariadb
+      WORDPRESS_DB_NAME: wordpress
+      WORDPRESS_DB_USER: wordpress
+      WORDPRESS_DB_PASSWORD: ${DB_PASSWORD:-wordpress_secure_pass}
+      WORDPRESS_TABLE_PREFIX: wp_
+      WORDPRESS_DEBUG: ${WP_DEBUG:-1}
+      WORDPRESS_CONFIG_EXTRA: |
+        define('WP_ENVIRONMENT_TYPE', '${WP_ENVIRONMENT_TYPE:-development}');
+        define('WP_DEBUG_LOG', true);
+        define('WP_DEBUG_DISPLAY', false);
+        define('DISABLE_WP_CRON', true);
+        define('OTA_WEBHOOK_SECRET', '${OTA_WEBHOOK_SECRET:-dev_webhook_secret_change_in_production}');
+        define('OTA_PII_KEY', '${OTA_PII_KEY:-dev_pii_encryption_key_32_chars}');
+        define('OTA_JWT_SECRET', '${OTA_JWT_SECRET:-dev_jwt_secret_change_in_prod}');
+        define('OTA_CORS_ORIGINS', '${OTA_CORS_ORIGINS:-}');
+    volumes:
+      - ./wp-content:/var/www/html/wp-content
+      - wordpress_data:/var/www/html
+    depends_on:
+      - mariadb
+      - redis
+    networks:
+      - ota-network
+    restart: unless-stopped
+
+  mariadb:
+    image: mariadb:10.11
+    container_name: ota-mariadb
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-root_secure_pass}
+      MYSQL_DATABASE: wordpress
+      MYSQL_USER: wordpress
+      MYSQL_PASSWORD: ${DB_PASSWORD:-wordpress_secure_pass}
+    volumes:
+      - mariadb_data:/var/lib/mysql
+    networks:
+      - ota-network
+    restart: unless-stopped
+    command: >
+      --character-set-server=utf8mb4
+      --collation-server=utf8mb4_unicode_ci
+      --innodb-file-per-table=1
+      --innodb-buffer-pool-size=256M
+
+  redis:
+    image: redis:7-alpine
+    container_name: ota-redis
+    networks:
+      - ota-network
+    restart: unless-stopped
+    command: redis-server --maxmemory 128mb --maxmemory-policy allkeys-lru
+
+  mailpit:
+    image: axllent/mailpit
+    container_name: ota-mailpit
+    ports:
+      - "8025:8025"
+      - "1025:1025"
+    networks:
+      - ota-network
+    restart: unless-stopped
+
+  wordpress-cli:
+    image: wordpress:cli-php8.2
+    container_name: ota-wp-cli
+    user: "33:33"
+    environment:
+      WORDPRESS_DB_HOST: mariadb
+      WORDPRESS_DB_NAME: wordpress
+      WORDPRESS_DB_USER: wordpress
+      WORDPRESS_DB_PASSWORD: ${DB_PASSWORD:-wordpress_secure_pass}
+    volumes:
+      - ./wp-content:/var/www/html/wp-content
+      - wordpress_data:/var/www/html
+    depends_on:
+      - mariadb
+      - wordpress
+    networks:
+      - ota-network
+    entrypoint: ["wp"]
+    command: ["--info"]
+
+volumes:
+  wordpress_data:
+  mariadb_data:
+
+networks:
+  ota-network:
+    driver: bridge

@@ -1,0 +1,35 @@
+﻿{
+  "version": 2,
+  "settings": {
+    "color": {
+      "palette": [
+        {"slug": "navy", "color": "#04142b", "name": "Navy Dark"},
+        {"slug": "navy-mid", "color": "#0b2c59", "name": "Navy Mid"},
+        {"slug": "primary", "color": "#008cff", "name": "Primary Blue"},
+        {"slug": "primary-dark", "color": "#0069c4", "name": "Primary Dark"},
+        {"slug": "cta-red", "color": "#eb2026", "name": "CTA Red"},
+        {"slug": "accent", "color": "#ff6600", "name": "Accent Orange"},
+        {"slug": "gold", "color": "#d49a00", "name": "Gold"},
+        {"slug": "success", "color": "#0a8754", "name": "Success Green"},
+        {"slug": "warning", "color": "#b76e00", "name": "Warning"},
+        {"slug": "danger", "color": "#c92a2a", "name": "Danger Red"},
+        {"slug": "bg", "color": "#f2f4f8", "name": "Background"},
+        {"slug": "surface", "color": "#ffffff", "name": "Surface White"},
+        {"slug": "surface-tint", "color": "#eef6ff", "name": "Surface Tint"},
+        {"slug": "border", "color": "#dde3ec", "name": "Border"},
+        {"slug": "text", "color": "#1d2433", "name": "Text"},
+        {"slug": "text-muted", "color": "#5c667a", "name": "Text Muted"}
+      ],
+      "custom": true
+    },
+    "typography": {
+      "fontFamilies": [
+        {"fontFamily": "Inter, sans-serif", "slug": "primary", "name": "Primary Font"}
+      ]
+    },
+    "layout": {
+      "contentSize": "800px",
+      "wideSize": "1240px"
+    }
+  }
+}
