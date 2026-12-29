@@ -1,9 +1,9 @@
 (() => {
   const $ = (selector) => document.querySelector(selector);
-  const page = document.body.dataset.page;
+  const page = window.wtConfig?.page || document.body.dataset.page;
   const id = new URLSearchParams(location.search).get("id");
   const key = "wt-trip-" + id;
-  const url = (step) => "/" + step + "/?id=" + encodeURIComponent(id);
+  const url = (step) => window.wtUrl(step, "id=" + encodeURIComponent(id));
   const steps = ["trip-details", "travellers", "payment", "confirmation"];
   const labels = ["Details", "Travellers", "Payment", "Summary"];
   const tips = {
@@ -29,6 +29,8 @@
     panel.innerHTML =
       '<h2>Open a trip to continue</h2><p></p><a href="/">Search trips →</a> &nbsp; <a href="/my-trips/">My trips</a>';
     panel.querySelector("p").textContent = message;
+    panel.querySelector("a").href = window.wtUrl("home");
+    panel.querySelector("a:last-child").href = window.wtUrl("my-trips");
     $("main").replaceChildren(panel);
   }
   function persist(data) {
@@ -112,9 +114,12 @@
   if (page === "trip-details") {
     const back = $(".return");
     if (Object.hasOwn(tips, trip.service) && trip.query) {
-      back.href = "/" + trip.service + "/?" + new URLSearchParams(trip.query);
+      back.href = window.wtUrl(
+        trip.service,
+        new URLSearchParams(trip.query).toString(),
+      );
     } else {
-      back.href = "/my-trips/";
+      back.href = window.wtUrl("my-trips");
       back.textContent = "← My trips";
     }
     $("#selection").textContent = journey;
@@ -155,7 +160,7 @@
     }
     $("#examples").onclick = () =>
       inputs.forEach((field, i) => (field.value = samples[i] + " Sharma"));
-    $("form").onsubmit = (event) => {
+    $("#flow form").onsubmit = (event) => {
       event.preventDefault();
       if (persist({ trip, names: inputs.map((field) => field.value.trim()) }))
         location.assign(url("payment"));
@@ -163,7 +168,7 @@
   }
   if (page === "payment") {
     $("#roster").textContent = names.join(", ");
-    const form = $("form");
+    const form = $("#flow form");
     const method = () => form.elements.method.value;
     function updateTerms() {
       $("#agree").checked = false;

@@ -19,10 +19,9 @@ final class Plugin
             return;
         }
         self::$booted = true;
+        Travel::boot();
 
         add_action('init', [TaxonomyRegistrar::class, 'register'], 5);
         add_action('init', [PostTypeRegistrar::class, 'register'], 6);
-        add_action('init', [RewriteRules::class, 'register'], 10);
-        add_filter('query_vars', [RewriteRules::class, 'registerQueryVars']);
     }
 }

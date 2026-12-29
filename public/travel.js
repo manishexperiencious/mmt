@@ -1,4 +1,10 @@
 (() => {
+  const cms = window.wtConfig;
+  const pageUrl = (slug, query = "") => {
+    const path = cms?.urls[slug] || (slug === "home" ? "/" : "/" + slug + "/");
+    return query ? path + (path.includes("?") ? "&" : "?") + query : path;
+  };
+  window.wtUrl = pageUrl;
   const services = {
     flights: [
       "Flights",
@@ -61,8 +67,12 @@
   };
   const $ = (selector) => document.querySelector(selector);
   const icon = (name) =>
-    '<svg aria-hidden="true"><use href="/icons.svg#' + name + '"/></svg>';
-  const page = document.body.dataset.page;
+    '<svg aria-hidden="true"><use href="' +
+    (cms?.assets || "/") +
+    "icons.svg#" +
+    name +
+    '"/></svg>';
+  const page = cms?.page || document.body.dataset.page;
   const key = page === "home" ? "flights" : page;
   const service = services[key];
   const heading =
@@ -73,35 +83,37 @@
     }[page] ||
     service?.[2] ||
     document.title.split(" | ")[0];
-  const links = Object.entries(services)
-    .map(
-      ([id, [title, image]]) =>
-        '<a href="/' +
-        id +
-        '/" ' +
-        (id === key ? 'aria-current="page"' : "") +
-        ">" +
-        icon(image) +
-        title +
-        "</a>",
-    )
-    .join("");
-  $("header").innerHTML =
-    '<div class="top"><a class="logo" href="/">' +
-    icon("send") +
-    "Wander<span>Trip</span></a>" +
-    '<a href="/planner/">' +
-    icon("map") +
-    'Trip planner</a><a href="/my-trips/">' +
-    icon("luggage") +
-    "My trips</a></div><h1>" +
-    heading +
-    "</h1>";
-  if ($("nav")) $("nav").innerHTML = links;
-  $("footer").innerHTML =
-    "<strong>WanderTrip</strong><div>" +
-    links +
-    "</div>Sample prices in INR for planning only. Confirm schedules and availability with providers.";
+  if (!cms) {
+    const links = Object.entries(services)
+      .map(
+        ([id, [title, image]]) =>
+          '<a href="/' +
+          id +
+          '/" ' +
+          (id === key ? 'aria-current="page"' : "") +
+          ">" +
+          icon(image) +
+          title +
+          "</a>",
+      )
+      .join("");
+    $("header").innerHTML =
+      '<div class="top"><a class="logo" href="/">' +
+      icon("send") +
+      "Wander<span>Trip</span></a>" +
+      '<a href="/planner/">' +
+      icon("map") +
+      'Trip planner</a><a href="/my-trips/">' +
+      icon("luggage") +
+      "My trips</a></div><h1>" +
+      heading +
+      "</h1>";
+    if ($("nav")) $("nav").innerHTML = links;
+    $("footer").innerHTML =
+      "<strong>WanderTrip</strong><div>" +
+      links +
+      "</div>Sample prices in INR for planning only. Confirm schedules and availability with providers.";
+  }
   if (document.body.classList.contains("checkout")) return;
   const results = $("#results");
   const search = $("#search");
@@ -136,7 +148,7 @@
         alert("Allow storage in this tab to continue.");
         return;
       }
-      location.assign("/trip-details/?id=" + id);
+      location.assign(pageUrl("trip-details", "id=" + id));
     };
     row.append(button);
   }
@@ -165,8 +177,10 @@
       row.querySelector("b").textContent = record.trip.title;
       row.querySelector("p").textContent =
         record.receipt.reference + " · " + record.trip.summary;
-      row.querySelector("a").href =
-        "/confirmation/?id=" + encodeURIComponent(k.slice(prefix.length));
+      row.querySelector("a").href = pageUrl(
+        "confirmation",
+        "id=" + encodeURIComponent(k.slice(prefix.length)),
+      );
       section.append(row);
     }
     if (section.querySelector("article")) search.prepend(section);
@@ -178,7 +192,7 @@
     if (!trips.length)
       search.insertAdjacentHTML(
         "beforeend",
-        '<a href="/flights/">Find a trip →</a>',
+        '<a href="' + pageUrl("flights") + '">Find a trip →</a>',
       );
     trips.forEach((trip, index) => {
       const row = document.createElement("article");
@@ -204,31 +218,32 @@
   }
   if (page === "planner") return;
   const explore = $("#explore");
-  explore.innerHTML =
-    '<div class="line"><h2>Popular destinations</h2><a href="/planner/">Trip planner ' +
-    icon("arrow-right") +
-    '</a></div><div class="cards">' +
-    [
-      ["Goa", "Sun & sand"],
-      ["Jaipur", "Royal heritage"],
-      ["Kerala", "Backwaters"],
-      ["Agra", "Historic wonders"],
-    ]
-      .map(
-        ([city, tag]) =>
-          '<a style="background-image:linear-gradient(transparent 25%,#061831e6),url(/' +
-          city.toLowerCase() +
-          '.jpg)" href="/planner/?city=' +
-          city +
-          '"><b>' +
-          city +
-          "</b>" +
-          tag +
-          icon("arrow-right") +
-          "</a>",
-      )
-      .join("") +
-    "</div>";
+  if (!cms)
+    explore.innerHTML =
+      '<div class="line"><h2>Popular destinations</h2><a href="/planner/">Trip planner ' +
+      icon("arrow-right") +
+      '</a></div><div class="cards">' +
+      [
+        ["Goa", "Sun & sand"],
+        ["Jaipur", "Royal heritage"],
+        ["Kerala", "Backwaters"],
+        ["Agra", "Historic wonders"],
+      ]
+        .map(
+          ([city, tag]) =>
+            '<a style="background-image:linear-gradient(transparent 25%,#061831e6),url(/' +
+            city.toLowerCase() +
+            '.jpg)" href="/planner/?city=' +
+            city +
+            '"><b>' +
+            city +
+            "</b>" +
+            tag +
+            icon("arrow-right") +
+            "</a>",
+        )
+        .join("") +
+      "</div>";
   if (!service) return;
 
   const [title, image, , choices, base] = service;
@@ -315,7 +330,7 @@
     "Search " +
     title.toLowerCase() +
     "</button></form>";
-  const form = $("form");
+  const form = search.querySelector("form");
   const from = $("#from"),
     to = $("#to"),
     start = $("#departure"),
@@ -423,7 +438,7 @@
       if (!field.disabled && (field.type !== "radio" || field.checked))
         query.set(field.id, field.value);
     }
-    history.replaceState(null, "", "?" + query);
+    history.replaceState(null, "", pageUrl(page, query.toString()));
     const people = Number($("#people").value);
     const rooms = stay ? Number($("#rooms").value) : 1;
     const type = $("#type");
@@ -452,9 +467,7 @@
       if (flight) factor = 0.65 + km / 3000;
       else if (key !== "holidays") factor = Math.max(0.6, km / 260);
     }
-    const total =
-      base *
-      factor *
+    const multiplier =
       (cab ? 1 : stay ? rooms * nights : people) *
       (round() ? 2 : 1) *
       (key === "activities" ? 1 : 1 + type.selectedIndex * 0.55);
@@ -468,49 +481,76 @@
       key === "activities"
         ? variants.activities[type.selectedIndex]
         : variants[key];
-    items.forEach((name, i) => {
-      const cost = money(total * [1, 1.18, 1.46][i]);
-      const trip = {
-        title: title + " · " + journey + " · " + name,
-        summary,
-        cost,
-        service: key,
-        people,
+    const options = cms
+      ? cms.listings.filter(
+          (item) =>
+            (!item.from || item.from === from?.value) &&
+            (!item.to || item.to === to.value) &&
+            (!item.interest || item.interest === type.value),
+        )
+      : items.map((name, i) => ({
+          name,
+          price: base * factor * [1, 1.18, 1.46][i],
+        }));
+    if (!options.length) {
+      list.textContent =
+        "No listings for these choices. Try a different city or category.";
+      results.querySelector("select").hidden = true;
+    }
+    options
+      .sort((a, b) => a.price - b.price)
+      .forEach(({ name, price, link }) => {
+        const cost = money(price * multiplier);
+        const trip = {
+          title: title + " · " + journey + " · " + name,
+          summary,
+          cost,
+          service: key,
+          people,
 
-        basis: stay
-          ? rooms +
-            (key === "hotels" ? " room" : " unit") +
-            (rooms > 1 ? "s" : "") +
-            " × " +
-            nights +
-            (nights > 1 ? " nights" : " night")
-          : cab
-            ? "1 vehicle"
-            : people +
-              (people === 1 ? " traveller" : " travellers") +
-              (round() ? " × 2 flights" : ""),
-        query: query.toString(),
-      };
-      const row = document.createElement("article");
-      row.innerHTML = icon(image) + "<b></b><strong></strong><button></button>";
-      row.querySelector("b").textContent = name;
-      row.querySelector("strong").textContent = cost;
-      const button = row.querySelector("button");
-      const matches = (item) =>
-        item.title === trip.title && item.summary === summary;
-      function refresh() {
-        button.disabled = saved().some(matches);
-        button.textContent = button.disabled ? "Saved ✓" : "Save trip";
-      }
-      refresh();
-      button.onclick = () => {
-        const trips = saved();
-        if (!trips.some(matches)) save([...trips, trip]);
+          basis: stay
+            ? rooms +
+              (key === "hotels" ? " room" : " unit") +
+              (rooms > 1 ? "s" : "") +
+              " × " +
+              nights +
+              (nights > 1 ? " nights" : " night")
+            : cab
+              ? "1 vehicle"
+              : people +
+                (people === 1 ? " traveller" : " travellers") +
+                (round() ? " × 2 flights" : ""),
+          query: query.toString(),
+        };
+        const row = document.createElement("article");
+        row.innerHTML =
+          icon(image) + "<b></b><strong></strong><button></button>";
+        const label = row.querySelector("b");
+        label.textContent = name;
+        if (link) {
+          const more = document.createElement("a");
+          more.href = link;
+          more.textContent = "About this option ↗";
+          more.className = "wt-more";
+          label.append(more);
+        }
+        row.querySelector("strong").textContent = cost;
+        const button = row.querySelector("button");
+        const matches = (item) =>
+          item.title === trip.title && item.summary === summary;
+        function refresh() {
+          button.disabled = saved().some(matches);
+          button.textContent = button.disabled ? "Saved ✓" : "Save trip";
+        }
         refresh();
-      };
-      addDetails(row, trip);
-      list.append(row);
-    });
+        button.onclick = () => {
+          const trips = saved();
+          if (!trips.some(matches)) save([...trips, trip]);
+          refresh();
+        };
+        addDetails(row, trip);
+        list.append(row);
+      });
     results.querySelector("select").onchange = () =>
       list.append(...Array.from(list.children).reverse());
     results.hidden = false;

@@ -15,11 +15,12 @@ root = Path(__file__).resolve().parents[1] / 'public'
 server = ThreadingHTTPServer(('127.0.0.1', 0), partial(Handler, directory=str(root)))
 threading.Thread(target=server.serve_forever, daemon=True).start()
 base = f'http://127.0.0.1:{server.server_port}/'
+base = os.getenv("TRAVEL_BASE_URL", base)
 
 
 def check(browser, width):
     page = browser.new_page(viewport={'width': width, 'height': 880})
-    page.set_default_timeout(3500)
+    page.set_default_timeout(10000)
     errors = []
     page.on("pageerror", lambda e: errors.append(str(e)))
     page.on("response", lambda r: errors.append(r.url) if r.status>=400 else None)
@@ -31,7 +32,7 @@ def check(browser, width):
             page.screenshot(path=f'/tmp/{step}{width}.png', full_page=True)
 
     page.goto(base)
-    links = page.locator('nav a').evaluate_all('links=>links.map(a=>a.href)')
+    links = page.locator('main nav a').evaluate_all('links=>links.map(a=>a.href)')
     assert len(links)==8
     for i,link in enumerate(links):
         page.goto(link)

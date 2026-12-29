@@ -1,4 +1,20 @@
-# WanderTrip for Vercel
+# WanderTrip for WordPress
+
+The primary site uses Travelfic as its parent, the WanderTrip child theme for presentation, and OTA Core for the WordPress content types and setup screen. See [installation and editing instructions](INSTALL.md). The parent is unchanged.
+
+## Developer setup
+
+Run `docker compose up -d wordpress` and open http://localhost:8787/ to complete the local WordPress installer. The three components are already mounted. Activate the plugin and child theme, then follow step 4 in INSTALL.md. For a different port, set WP_PORT before the initial installation. Use standard WordPress hosting for deployment. The Docker defaults are for local development.
+
+- Edit the PHP templates and hooks under wp-content/themes/ota-travelfic-child. The header and footer use Travelfic filters. Non-travel pages use the parent templates.
+- The plugin registers the catalogue, admin fields and page IDs. The sample import comes from wp-content/plugins/ota-core/examples.json. Custom search metadata is stored with WordPress posts.
+- Shared browser code, planner and checkout markup come from public/. After editing those files run `python3 scripts/sync-theme.py` and commit the generated assets and template parts. No build or JavaScript package installation is required on the host.
+- Run `python3 scripts/package-wordpress.py` to generate the bundle and individual uploads in dist/.
+- To test a fresh demo with Post name permalinks, run `TRAVEL_BASE_URL=http://localhost:8787/ python3 tests/checkout.py` with Python Playwright and Chromium installed. Use the exact site URL from Settings → General.
+
+## Standalone static demo
+
+The optional public/ build remains independent of WordPress and uses fixed data. Vercel serves this static version only. WordPress admin edits are visible on the WordPress installation.
 
 1. Unzip the Vercel package and add its contents to a GitHub repository. Keep vercel.json and the public folder at the repository root.
 2. In Vercel select Add New → Project and import the repository.

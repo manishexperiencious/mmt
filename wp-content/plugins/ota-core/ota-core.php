@@ -1,8 +1,8 @@
 <?php
 /**
- * Plugin Name: OTA Core CMS & Booking Engine
- * Description: Standalone core plugin for the MMT-style Full-CMS OTA platform (10 DB tables, 10 CPTs, 6 taxonomies, RBAC, adapters, REST API, and WP-Admin OTA Manager).
- * Version: 1.0.0
+ * Plugin Name: WanderTrip OTA Core
+ * Description: Manage travel pages, sample fares, destinations and offers for the Travelfic child theme.
+ * Version: 1.1.0
  * Requires PHP: 8.1
  * Author: WanderTrip Engineering
  * License: GPL-2.0-or-later
@@ -11,7 +11,7 @@
 
 defined('ABSPATH') || exit;
 
-define('OTA_CORE_VERSION', '1.0.0');
+define('OTA_CORE_VERSION', '1.1.0');
 define('OTA_CORE_FILE', __FILE__);
 define('OTA_CORE_DIR', plugin_dir_path(__FILE__));
 define('OTA_CORE_URL', plugin_dir_url(__FILE__));

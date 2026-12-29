@@ -1,0 +1,633 @@
+* {
+  box-sizing: border-box;
+}
+:root {
+  --blue: #0965db;
+  --ink: #102344;
+  --line: #dbe3ed;
+}
+body {
+  margin: 0;
+  color: var(--ink);
+  background: #f4f7fc;
+  font:
+    15px/1.5 Arial,
+    sans-serif;
+}
+body:before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 422px;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, #031d49ee, #082e5dae 40%, #12325e18 90%),
+    linear-gradient(#05193980, transparent 50%),
+    url(wing.jpg) center 49% / cover;
+}
+header,
+main,
+footer {
+  width: min(1160px, 92%);
+  margin: auto;
+}
+a {
+  color: var(--blue);
+  text-decoration: none;
+  font-weight: 600;
+}
+a:hover {
+  text-decoration: underline;
+}
+svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+.top,
+.top a,
+.line,
+nav,
+nav a,
+.options,
+.extras,
+.extras label,
+article,
+button,
+.fields {
+  display: flex;
+  align-items: center;
+}
+.top {
+  gap: 28px;
+  height: 82px;
+}
+.top a {
+  color: white;
+  gap: 8px;
+}
+.top .logo {
+  margin-right: auto;
+  font-size: 27px;
+  letter-spacing: -1.3px;
+  gap: 0;
+  font-weight: 800;
+  text-decoration: none;
+}
+.logo span {
+  color: #79deff;
+}
+.logo svg {
+  width: 38px;
+  height: 38px;
+  margin-right: 9px;
+  background: #147dff;
+  padding: 7px;
+  border-radius: 12px;
+  stroke: white;
+}
+.top a:last-child {
+  border: 1px solid #ffffff80;
+  padding: 9px 17px;
+  border-radius: 24px;
+  background: #05275455;
+}
+h1 {
+  margin: 31px 0 34px;
+  font-size: clamp(32px, 4vw, 52px);
+  color: white;
+  letter-spacing: -1.8px;
+  line-height: 1.15;
+}
+h2 {
+  font-size: 27px;
+  letter-spacing: -0.85px;
+  margin: 0;
+}
+.panel,
+#results {
+  background: white;
+  border-radius: 21px;
+  box-shadow: 0 9px 32px #1a406317;
+}
+nav {
+  justify-content: space-around;
+  border-bottom: 1px solid var(--line);
+  padding: 0 18px;
+}
+nav a {
+  padding: 19px 8px 14px;
+  color: #40516b;
+  gap: 7px;
+  flex-direction: column;
+  border-bottom: 3px solid transparent;
+  font-size: 14px;
+}
+nav svg {
+  height: 29px;
+  width: 29px;
+  stroke-width: 1.65;
+}
+nav a:hover,
+nav [aria-current] {
+  text-decoration: none;
+  color: var(--blue);
+  border-color: var(--blue);
+}
+#search,
+#results {
+  padding: 24px 32px 30px;
+}
+.options,
+.extras {
+  gap: 20px;
+  font-weight: bold;
+  font-size: 14px;
+  flex-wrap: wrap;
+}
+.options span {
+  margin-left: auto;
+  color: #596982;
+  font-size: 13px;
+  font-weight: 400;
+}
+input[type="radio"] {
+  margin: 0 3px 0 0;
+  accent-color: var(--blue);
+  vertical-align: middle;
+  width: 17px;
+  height: 17px;
+}
+.fields {
+  margin: 20px 0 16px;
+  position: relative;
+  align-items: stretch;
+}
+.fields label,
+body.wt-planner form label {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid #ced8e7;
+  padding: 14px 22px;
+  color: #50617b;
+  font-size: 14px;
+  cursor: pointer;
+}
+.fields label + label,
+.fields #swap + label {
+  margin-left: -1px;
+}
+.fields label:first-child {
+  border-radius: 13px 0 0 13px;
+}
+.fields label:last-child {
+  border-radius: 0 13px 13px 0;
+}
+.fields label:hover {
+  background: #f0f7ff;
+}
+button,
+select,
+input {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  border: 0;
+  background: none;
+  min-width: 0;
+}
+select,
+input:not([type="radio"]) {
+  width: 100%;
+  display: block;
+  padding: 0;
+  margin: 4px 0;
+  color: var(--ink);
+  font-size: clamp(17px, 1.8vw, 25px);
+  font-weight: bold;
+  letter-spacing: -0.6px;
+}
+.fields select {
+  appearance: none;
+}
+input[type="date"] {
+  font-size: clamp(15px, 1.55vw, 21px);
+}
+input:disabled {
+  pointer-events: none;
+}
+.muted input {
+  opacity: 0.45;
+}
+small {
+  display: block;
+  color: #516886;
+  font-size: 13px;
+  margin-top: 4px;
+}
+button {
+  justify-content: center;
+  gap: 9px;
+  color: var(--blue);
+  background: #edf5ff;
+  border-radius: 24px;
+  padding: 10px 18px;
+  font-weight: bold;
+}
+button:hover {
+  filter: brightness(0.94);
+}
+#swap {
+  padding: 0;
+  width: 38px;
+  height: 38px;
+  flex: none;
+  margin: 0 -19px;
+  align-self: center;
+  border: 1px solid var(--line);
+  background: white;
+  z-index: 1;
+  box-shadow: 0 2px 6px #13264e10;
+}
+.extras {
+  gap: 12px;
+}
+.extras label,
+#results select {
+  gap: 7px;
+  background: #f3f7fc;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 400;
+}
+.extras select,
+#results select {
+  font-size: 14px;
+  width: auto;
+  margin: 0;
+  letter-spacing: 0;
+  color: var(--blue);
+}
+.extras small {
+  display: none;
+}
+.primary,
+body.wt-planner form button {
+  margin: -9px auto -56px;
+  position: relative;
+  background: linear-gradient(105deg, #0886f8, #084ed7);
+  color: white;
+  min-width: 230px;
+  min-height: 56px;
+  border-radius: 30px;
+  font-size: 18px;
+  box-shadow: 0 6px 14px #1269ef42;
+}
+#explore,
+#results {
+  margin-top: 66px;
+}
+.line {
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.line a {
+  white-space: nowrap;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 19px;
+}
+.cards a,
+.cards button {
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  align-items: start;
+  position: relative;
+  color: white;
+  padding: 21px;
+  border-radius: 17px;
+  height: 225px;
+  font-size: 14px;
+  font-weight: 400;
+  background-size: cover;
+  background-position: center;
+  transition: transform 0.18s;
+  text-shadow: 0 1px 3px #001939;
+}
+.cards b {
+  font-size: 26px;
+  letter-spacing: -0.6px;
+}
+.cards svg {
+  position: absolute;
+  right: 18px;
+  bottom: 24px;
+  width: 32px;
+  height: 32px;
+  padding: 6px;
+  border: 1px solid #ffffff96;
+  border-radius: 50%;
+}
+.cards a:hover,
+.cards button:hover {
+  text-decoration: none;
+  transform: translateY(-4px);
+}
+article {
+  border-top: 1px solid var(--line);
+  gap: 20px;
+  padding: 20px 0;
+}
+article strong {
+  margin-left: auto;
+  font-size: 20px;
+}
+article svg {
+  color: var(--blue);
+}
+button:disabled {
+  color: #107345;
+  cursor: default;
+  background: #e4faee;
+}
+p,
+footer {
+  color: #50617b;
+}
+footer {
+  margin: 54px auto 0;
+  padding: 24px 0;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+}
+footer div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin: 12px 0;
+}
+footer svg {
+  display: none;
+}
+body.wt-planner form {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  align-items: center;
+}
+body.wt-planner form label {
+  border-radius: 12px;
+}
+body.wt-planner form button {
+  margin: 0;
+  min-width: auto;
+}
+#plan,
+#ideas {
+  margin-top: 30px;
+}
+#ideas h2 {
+  margin-bottom: 16px;
+}
+li {
+  margin: 10px 0;
+}
+@media (max-width: 1000px) {
+  nav {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    padding: 0;
+  }
+  nav a {
+    padding: 10px 0;
+    gap: 3px;
+  }
+  .primary {
+    margin-top: 18px;
+  }
+  .fields label {
+    padding: 12px 19px;
+  }
+  .cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+  .fields #swap {
+    position: absolute;
+    top: 50px;
+    left: 50%;
+    transform: translateY(-50%);
+  }
+  .fields label:first-child,
+  .fields label:last-child,
+  .fields label {
+    border-radius: 10px;
+  }
+  .fields label:last-child:nth-child(4),
+  body.wt-hotels .fields label:first-child,
+  body.wt-homestays .fields label:first-child {
+    grid-column: 1/-1;
+  }
+  body.wt-planner form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 660px) {
+  body:before {
+    background-position: 65% center;
+    height: 300px;
+  }
+  .top {
+    height: 65px;
+    gap: 12px;
+  }
+  .top a {
+    font-size: 12px;
+  }
+  .top .logo {
+    font-size: 19px;
+    letter-spacing: -1px;
+  }
+  .logo svg {
+    width: 27px;
+    height: 27px;
+    margin-right: 4px;
+    padding: 5px;
+    border-radius: 8px;
+  }
+  .top a:last-child {
+    padding: 6px 9px;
+  }
+  .top a:not(.logo) svg {
+    display: none;
+  }
+  h1 {
+    margin: 20px 0 24px;
+    letter-spacing: -1px;
+    font-size: 29px;
+  }
+  nav a {
+    font-size: 11px;
+    text-align: center;
+    line-height: 1.2;
+  }
+  nav svg {
+    width: 23px;
+    height: 23px;
+  }
+  #search,
+  #results {
+    padding: 16px 13px 24px;
+  }
+  .options {
+    font-size: 13px;
+    gap: 10px;
+  }
+  .options span {
+    width: 100%;
+    font-size: 12px;
+  }
+  .fields {
+    margin: 12px 0;
+  }
+  .fields label,
+  body.wt-planner form label {
+    padding: 10px 8px;
+    font-size: 12px;
+  }
+  .fields #swap {
+    top: 43px;
+    width: 30px;
+    height: 30px;
+    margin-left: -15px;
+  }
+  .fields #swap + label {
+    padding-left: 18px;
+  }
+  input[type="date"] {
+    font-size: 14px;
+  }
+  small {
+    font-size: 11px;
+  }
+  .extras {
+    gap: 6px;
+  }
+  .extras label,
+  .extras select,
+  #results select {
+    font-size: 12px;
+    gap: 3px;
+  }
+  .extras label {
+    padding: 7px;
+  }
+  .line a {
+    font-size: 12px;
+  }
+  h2 {
+    font-size: 20px;
+    line-height: 1.2;
+  }
+  .cards {
+    gap: 10px;
+  }
+  .cards a,
+  .cards button {
+    padding: 12px;
+    height: 165px;
+    font-size: 12px;
+  }
+  .cards b {
+    font-size: 21px;
+  }
+  .cards svg {
+    display: none;
+  }
+  article {
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  article b {
+    width: 85%;
+  }
+  article strong {
+    margin: 0 auto 0 0;
+  }
+  body.wt-planner form {
+    grid-template-columns: 1fr;
+  }
+}
+body.wt-hotels .primary,
+body.wt-homestays .primary {
+  margin-top: 12px;
+}
+@media (max-width: 660px) {
+  h1 {
+    text-shadow: 0 1px 6px #031d49a6;
+  }
+  nav a {
+    align-self: stretch;
+    justify-content: flex-start;
+  }
+}
+
+article .view-trip {
+  background: var(--blue);
+  color: white;
+}
+article button,
+article strong {
+  flex-shrink: 0;
+}
+article > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 850px) {
+  article {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  article > div,
+  article > b {
+    flex: 1 1 75%;
+  }
+  article > strong {
+    margin-left: 0;
+    margin-right: auto;
+  }
+  article button {
+    padding: 10px 13px;
+  }
+}
+@media (max-width: 550px) {
+  article > div {
+    flex-basis: 100%;
+  }
+  article > strong {
+    flex-basis: 100%;
+  }
+}
+#search section article a {
+  margin-left: auto;
+  white-space: nowrap;
+}
+#search section {
+  margin-bottom: 26px;
+}

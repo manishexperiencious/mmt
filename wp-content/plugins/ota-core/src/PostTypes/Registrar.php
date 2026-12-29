@@ -13,12 +13,14 @@ final class Registrar
         $public_cpts = [
             'ota_destination' => ['Destinations', 'Destination', 'destinations'],
             'ota_package'     => ['Holiday Packages', 'Holiday Package', 'holidays'],
-            'ota_hotel'       => ['Hotels & Stays', 'Hotel', 'hotel'],
+            'ota_hotel'       => ['Hotels', 'Hotel', 'hotel'],
+            'ota_homestay' => ['Homestays', 'Homestay', 'homestay'],
+            'ota_train_route' => ['Trains', 'Train', 'train-route'],
             'ota_flight_route' => ['Flight Routes', 'Flight Route', 'flights'],
             'ota_bus_route'   => ['Bus Routes', 'Bus Route', 'buses'],
             'ota_cab_route'   => ['Cab Routes', 'Cab Route', 'cabs'],
             'ota_activity'    => ['Activities', 'Activity', 'activities'],
-            'ota_offer'       => ['Offers & Coupons', 'Offer', 'offers'],
+            'ota_offer'       => ['Offers', 'Offer', 'offers'],
         ];
 
         foreach ($public_cpts as $slug => [$plural, $singular, $rewrite_slug]) {
@@ -28,7 +30,7 @@ final class Registrar
                     'singular_name' => $singular,
                 ],
                 'public'       => true,
-                'has_archive'  => in_array($slug, ['ota_destination', 'ota_package', 'ota_offer', 'ota_activity'], true),
+                'has_archive'  => in_array($slug, ['ota_destination', 'ota_offer'], true),
                 'show_in_rest' => true,
                 'supports'     => ['title', 'editor', 'thumbnail', 'excerpt'],
                 'rewrite'      => ['slug' => $rewrite_slug, 'with_front' => false],

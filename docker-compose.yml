@@ -3,7 +3,7 @@ services:
     image: wordpress:php8.2-apache
     container_name: ota-wordpress
     ports:
-      - "8080:80"
+      - "127.0.0.1:${WP_PORT:-8787}:80"
     environment:
       WORDPRESS_DB_HOST: mariadb
       WORDPRESS_DB_NAME: wordpress
@@ -20,7 +20,9 @@ services:
         define('OTA_JWT_SECRET', '${OTA_JWT_SECRET:-dev_jwt_secret_change_in_prod}');
         define('OTA_CORS_ORIGINS', '${OTA_CORS_ORIGINS:-}');
     volumes:
-      - ./wp-content:/var/www/html/wp-content
+      - ./wp-content/themes/travelfic:/var/www/html/wp-content/themes/travelfic:ro
+      - ./wp-content/themes/ota-travelfic-child:/var/www/html/wp-content/themes/ota-travelfic-child:ro
+      - ./wp-content/plugins/ota-core:/var/www/html/wp-content/plugins/ota-core:ro
       - wordpress_data:/var/www/html
     depends_on:
       - mariadb
@@ -51,8 +53,8 @@ services:
     image: axllent/mailpit
     container_name: ota-mailpit
     ports:
-      - "8025:8025"
-      - "1025:1025"
+      - "127.0.0.1:8025:8025"
+      - "127.0.0.1:1025:1025"
     networks:
       - ota-network
     restart: unless-stopped
@@ -67,7 +69,9 @@ services:
       WORDPRESS_DB_USER: wordpress
       WORDPRESS_DB_PASSWORD: ${DB_PASSWORD:-wordpress_secure_pass}
     volumes:
-      - ./wp-content:/var/www/html/wp-content
+      - ./wp-content/themes/travelfic:/var/www/html/wp-content/themes/travelfic:ro
+      - ./wp-content/themes/ota-travelfic-child:/var/www/html/wp-content/themes/ota-travelfic-child:ro
+      - ./wp-content/plugins/ota-core:/var/www/html/wp-content/plugins/ota-core:ro
       - wordpress_data:/var/www/html
     depends_on:
       - mariadb

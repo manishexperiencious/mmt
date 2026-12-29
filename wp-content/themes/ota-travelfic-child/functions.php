@@ -1,281 +1,124 @@
 <?php
-/**
- * WanderTrip OTA Child Theme Functions
- * 
- * Child Theme for Travelfic 1.3.3 (Free)
- * 
- * @package OTA_Travelfic_Child
- * @version 1.0.0
- */
+use OtaCore\Core\Travel;
 
 defined('ABSPATH') || exit;
 
-/**
- * Defensive guard for is_plugin_active()
- * Travelfic parent theme calls is_plugin_active() in inc/travelfic-enqueue.php and inc/travelfic-theme-setup.php
- * Load plugin.php early to prevent "Call to undefined function" errors
- */
+// Travelfic 1.3.3 checks plugin activation from frontend hooks.
 if (!function_exists('is_plugin_active')) {
     require_once ABSPATH . 'wp-admin/includes/plugin.php';
 }
 
-/**
- * Theme Constants
- */
-define('OTA_CHILD_VERSION', '1.0.0');
-define('OTA_CHILD_DIR', get_stylesheet_directory());
-define('OTA_CHILD_URI', get_stylesheet_directory_uri());
+const WT_VERSION = '1.1.0';
+const WT_SERVICES = [
+    'flights'=>['Flights','plane'], 'hotels'=>['Hotels','hotel'],
+    'trains'=>['Trains','train-front'], 'buses'=>['Buses','bus'],
+    'cabs'=>['Cabs','car'], 'holidays'=>['Holiday Packages','tree-palm'],
+    'homestays'=>['Homestays','house'], 'activities'=>['Activities','binoculars'],
+];
+const WT_CHECKOUT = ['trip-details','travellers','payment','confirmation'];
 
-/**
- * Header & Footer Override (Travelfic 1.3.3 Integration)
- * 
- * Travelfic uses filters 'travelfic_header' and 'travelfic_footer' to render header/footer.
- * We remove the default callbacks and attach our own to prevent double headers/footers.
- * 
- * Priority: 20 (runs after parent theme setup at priority 10)
- */
-function ota_child_override_travelfic_header_footer() {
-    // Remove Travelfic default header callback
-    remove_filter('travelfic_header', 'travelfic_header_callback', 10);
-    
-    // Remove Travelfic default footer callback
-    remove_filter('travelfic_footer', 'travelfic_footer_callback', 10);
-    
-    // Attach our custom header callback
-    add_filter('travelfic_header', 'ota_child_render_header', 20);
-    
-    // Attach our custom footer callback
-    add_filter('travelfic_footer', 'ota_child_render_footer', 20);
-}
-add_action('after_setup_theme', 'ota_child_override_travelfic_header_footer', 20);
-
-/**
- * Render Custom OTA Header
- */
-function ota_child_render_header() {
-    get_template_part('template-parts/header', 'ota');
+function wt_page(): string {
+    if (!class_exists(Travel::class) || !is_singular() || post_password_required()) return '';
+    if (is_singular(array_merge(array_values(Travel::TYPES), ['ota_offer','ota_destination']))) return 'listing';
+    if (!is_page()) return '';
+    return (string) array_search(get_queried_object_id(), Travel::pages(), true);
 }
 
-/**
- * Render Custom OTA Footer
- */
-function ota_child_render_footer() {
-    get_template_part('template-parts/footer', 'ota');
+function wt_url(string $key): string {
+    $id = Travel::pages()[$key] ?? 0;
+    return $id && get_post_status($id)==='publish' ? get_permalink($id) : home_url('/');
 }
 
-/**
- * Register Additional Menu Locations
- */
-function ota_child_register_menus() {
-    register_nav_menu('ota_utility', __('OTA Utility Menu (Top Bar)', 'ota-travelfic-child'));
+function wt_assets(): string {
+    return get_stylesheet_directory_uri().'/assets/app/';
 }
-add_action('after_setup_theme', 'ota_child_register_menus');
 
-/**
- * Enqueue Parent Theme Stylesheet (Optional)
- * 
- * Note: Parent Travelfic CSS can be heavy. For maximum CWV performance,
- * consider dequeuing parent CSS on booking screens and load only child CSS.
- */
-function ota_child_enqueue_parent_styles() {
-    // Enqueue parent theme stylesheet
-    wp_enqueue_style(
-        'travelfic-parent-style',
-        get_template_directory_uri() . '/style.css',
-        [],
-        '1.3.3'
-    );
+function wt_icon(string $name): string {
+    return '<svg aria-hidden="true"><use href="'.esc_url(wt_assets().'icons.svg#'.$name).'"></use></svg>';
 }
-add_action('wp_enqueue_scripts', 'ota_child_enqueue_parent_styles', 10);
 
-/**
- * Enqueue Child Theme Styles & Scripts
- */
-function ota_child_enqueue_assets() {
-    // Design tokens (CSS custom properties)
-    wp_enqueue_style(
-        'ota-tokens',
-        OTA_CHILD_URI . '/assets/css/tokens.css',
-        [],
-        OTA_CHILD_VERSION
-    );
-    
-    // OTA component styles
-    wp_enqueue_style(
-        'ota-components',
-        OTA_CHILD_URI . '/assets/css/ota-components.css',
-        ['ota-tokens'],
-        OTA_CHILD_VERSION
-    );
-    
-    // Responsive styles
-    wp_enqueue_style(
-        'ota-responsive',
-        OTA_CHILD_URI . '/assets/css/responsive.css',
-        ['ota-components'],
-        OTA_CHILD_VERSION
-    );
-    
-    // Child theme main stylesheet
-    wp_enqueue_style(
-        'ota-child-style',
-        get_stylesheet_uri(),
-        ['ota-responsive'],
-        OTA_CHILD_VERSION
-    );
-    
-    // UI shell JavaScript (menu toggles, sticky header, etc.)
-    wp_enqueue_script(
-        'ota-ui-shell',
-        OTA_CHILD_URI . '/assets/js/ui-shell.js',
-        [],
-        OTA_CHILD_VERSION,
-        true
-    );
-    
-    // Pass PHP data to JS
-    wp_localize_script('ota-ui-shell', 'otaConfig', [
-        'ajaxUrl' => admin_url('admin-ajax.php'),
-        'restUrl' => rest_url('ota/v1/'),
-        'nonce' => wp_create_nonce('wp_rest'),
-        'siteUrl' => home_url('/'),
-        'currency' => get_option('ota_default_currency', 'INR'),
-    ]);
-}
-add_action('wp_enqueue_scripts', 'ota_child_enqueue_assets', 20);
-
-/**
- * Dequeue Heavy Parent Theme Assets on Booking Screens (Optional Performance Optimization)
- */
-function ota_child_dequeue_parent_on_booking_screens() {
-    // List of booking screens where we want minimal CSS/JS
-    $booking_screens = ['/my-trips', '/booking-confirmation'];
-    $request_uri = parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH);
-    
-    foreach ($booking_screens as $screen) {
-        if (strpos($request_uri, $screen) === 0) {
-            // Dequeue parent Travelfic custom styles (keep core only)
-            wp_dequeue_style('travelfic-custom-style');
-            
-            // Dequeue heavy parent scripts
-            wp_dequeue_script('travelfic-custom-script');
-            
-            break;
-        }
+function wt_nav(): void {
+    $active = wt_page()==='home' ? 'flights' : wt_page();
+    foreach (WT_SERVICES as $key=>[$label,$icon]) {
+        if (empty(Travel::pages()[$key]) || get_post_status(Travel::pages()[$key])!=='publish') continue;
+        printf('<a href="%s"%s>%s%s</a>',esc_url(wt_url($key)), $key===$active?' aria-current="page"':'',wt_icon($icon),esc_html($label));
     }
 }
-add_action('wp_enqueue_scripts', 'ota_child_dequeue_parent_on_booking_screens', 100);
 
-/**
- * Add Body Classes for Conditional Styling
- */
-function ota_child_body_classes($classes) {
-    // Add class for mobile detection (server-side)
-    if (wp_is_mobile()) {
-        $classes[] = 'ota-mobile';
+function wt_destinations(): array {
+    $guides = [];
+    foreach (Travel::published('ota_destination') as $place) {
+        $stops = preg_split('/\R/',get_post_meta($place->ID,'_wt_stops',true));
+        $stops = array_values(array_filter(array_map('trim',$stops)));
+        if (!$stops || !$place->post_title) continue;
+        $slug = sanitize_title($place->post_title);
+        $image = in_array($slug,['agra','goa','kerala','jaipur'],true) ? $slug.'.jpg' : 'wing.jpg';
+        $guides[$place->post_title] = [
+            'stops'=>array_slice($stops,0,4),
+            'theme'=>wp_strip_all_tags($place->post_excerpt),
+            'image'=>get_the_post_thumbnail_url($place,'large') ?: wt_assets().$image,
+        ];
     }
-    
-    // Add class for logged-in users
-    if (is_user_logged_in()) {
-        $classes[] = 'ota-logged-in';
+    return $guides;
+}
+
+// Keep the parent's header.php, footer.php, document hooks and ordinary blog templates.
+add_action('wp', static function () {
+    if (!wt_page()) return;
+    remove_filter('travelfic_header','travelfic_header_callback');
+    remove_filter('travelfic_footer','travelfic_footer_callback');
+    foreach (['header','footer'] as $part) {
+        add_filter('travelfic_'.$part, static function () use ($part) {
+            ob_start();
+            get_template_part('template-parts/'.$part,'ota');
+            return ob_get_clean();
+        });
     }
-    
-    // Add class for specific pages
-    if (is_page('my-trips')) {
-        $classes[] = 'ota-my-trips-page';
+    remove_action('wp_enqueue_scripts','travelfic_scripts');
+    remove_action('wp_enqueue_scripts','travelfic_google_fonts_scripts');
+    remove_action('wp_head','travelfic_customizer_style');
+    add_filter('body_class', static function ($classes) {
+        $classes[]='wt-'.wt_page();
+        if (in_array(wt_page(),WT_CHECKOUT,true)) $classes[]='checkout';
+        return $classes;
+    });
+    add_filter('template_include', static fn() => get_stylesheet_directory().'/travel.php', 99);
+});
+
+add_action('wp_enqueue_scripts', static function () {
+    $page = wt_page();
+    if (!$page) return;
+    $base = wt_assets();
+    $checkout = in_array($page,WT_CHECKOUT,true);
+    wp_enqueue_style('wt-app',$base.'travel.css',[],WT_VERSION);
+    wp_enqueue_style('wt-child',get_stylesheet_uri(),['wt-app'],WT_VERSION);
+    if ($checkout) wp_enqueue_style('wt-checkout',$base.'checkout.css',['wt-app'],WT_VERSION);
+    if ($page==='listing') return;
+    $urls = [];
+    foreach (Travel::pages() as $key=>$id) $urls[$key]=wt_url($key);
+    $config = ['page'=>$page, 'urls'=>$urls, 'assets'=>$base];
+    $service = $page==='home' ? 'flights' : $page;
+    if (isset(Travel::TYPES[$service])) $config['listings']=Travel::listings($service);
+    if ($page==='planner') $config['destinations']=wt_destinations();
+    wp_enqueue_script('wt-travel',$base.'travel.js',[],WT_VERSION,true);
+    wp_add_inline_script('wt-travel','window.wtConfig = '.wp_json_encode($config, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT).';','before');
+    if ($checkout || $page==='planner') {
+        wp_enqueue_script('wt-step',$base.($checkout?'checkout':'planner').'.js',['wt-travel'],WT_VERSION,true);
     }
-    
-    return $classes;
-}
-add_filter('body_class', 'ota_child_body_classes');
+},20);
 
-/**
- * Theme Support (Enhance Gutenberg & Accessibility)
- */
-function ota_child_theme_support() {
-    // Add support for responsive embeds
-    add_theme_support('responsive-embeds');
-    
-    // Add support for wide and full alignment
-    add_theme_support('align-wide');
-    
-    // Add support for editor styles
-    add_theme_support('editor-styles');
-    
-    // Add support for dark mode (optional)
-    add_theme_support('dark-editor-style');
-}
-add_action('after_setup_theme', 'ota_child_theme_support');
-
-/**
- * Customize Excerpt Length (for Offer/Package Cards)
- */
-function ota_child_excerpt_length($length) {
-    return is_singular() ? $length : 20; // 20 words for cards
-}
-add_filter('excerpt_length', 'ota_child_excerpt_length', 999);
-
-/**
- * Customize Excerpt More (for Offer/Package Cards)
- */
-function ota_child_excerpt_more($more) {
-    if (is_admin()) {
-        return $more;
+add_action('admin_notices',static function () {
+    if (!current_user_can('manage_options')) return;
+    if (!class_exists(Travel::class)) {
+        echo '<div class="notice notice-warning"><p>Install and activate WanderTrip OTA Core for travel search and demo checkout.</p></div>';
+    } elseif (!Travel::pages()) {
+        echo '<div class="notice notice-info"><p><a href="'.esc_url(admin_url('admin.php?page=wandertrip')).'">Set up WanderTrip pages and sample listings</a></p></div>';
     }
-    return '...';
-}
-add_filter('excerpt_more', 'ota_child_excerpt_more');
+});
 
-/**
- * Remove Emoji Scripts (Performance Optimization)
- */
-function ota_child_disable_emojis() {
-    remove_action('wp_head', 'print_emoji_detection_script', 7);
-    remove_action('wp_print_styles', 'print_emoji_styles');
-    remove_action('admin_print_scripts', 'print_emoji_detection_script');
-    remove_action('admin_print_styles', 'print_emoji_styles');
-    remove_filter('the_content_feed', 'wp_staticize_emoji');
-    remove_filter('comment_text_rss', 'wp_staticize_emoji');
-    remove_filter('wp_mail', 'wp_staticize_emoji_for_email');
-}
-add_action('init', 'ota_child_disable_emojis');
-
-/**
- * Disable WordPress Embeds (Performance Optimization)
- */
-function ota_child_disable_embeds() {
-    wp_deregister_script('wp-embed');
-}
-add_action('wp_footer', 'ota_child_disable_embeds');
-
-/**
- * Custom Logo Support
- */
-function ota_child_custom_logo_setup() {
-    add_theme_support('custom-logo', [
-        'height'      => 60,
-        'width'       => 180,
-        'flex-height' => true,
-        'flex-width'  => true,
-        'header-text' => ['site-title', 'site-description'],
-    ]);
-}
-add_action('after_setup_theme', 'ota_child_custom_logo_setup');
-
-/**
- * Healthcheck: Verify child theme is active
- */
-function ota_child_healthcheck() {
-    return [
-        'active' => true,
-        'version' => OTA_CHILD_VERSION,
-        'parent_theme' => 'travelfic',
-        'header_override' => has_filter('travelfic_header', 'ota_child_render_header'),
-        'footer_override' => has_filter('travelfic_footer', 'ota_child_render_footer'),
-    ];
-}
-
-// Log successful activation
-if (defined('WP_DEBUG') && WP_DEBUG) {
-    error_log('[OTA_CHILD] Child theme active. Header/footer overrides in place.');
-}
+// Do not advertise a second demo importer on the travel setup screen.
+add_action('current_screen', static function ($screen) {
+    if ($screen->id==='toplevel_page_wandertrip' || str_starts_with($screen->post_type ?? '', 'ota_')) {
+        remove_action('admin_notices','travelfic_starter_template_activation_admin_notice');
+    }
+});
