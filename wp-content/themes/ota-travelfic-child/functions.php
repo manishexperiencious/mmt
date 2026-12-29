@@ -8,7 +8,7 @@ if (!function_exists('is_plugin_active')) {
     require_once ABSPATH . 'wp-admin/includes/plugin.php';
 }
 
-const WT_VERSION = '1.3.0';
+const WT_VERSION = '1.3.1';
 const WT_SERVICES = [
     'flights'=>['Flights','plane'], 'hotels'=>['Hotels','hotel'],
     'trains'=>['Trains','train-front'], 'buses'=>['Buses','bus'],

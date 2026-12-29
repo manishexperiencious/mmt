@@ -1,7 +1,7 @@
 (() => {
-  const cms = window.wtConfig;
+  const config = window.wtConfig;
   const pageUrl = (slug, query = "") => {
-    const path = cms?.urls[slug] || (slug === "home" ? "/" : "/" + slug + "/");
+    const path = config.urls[slug] || (slug === "home" ? "/" : "/" + slug + "/");
     return query ? path + (path.includes("?") ? "&" : "?") + query : path;
   };
   window.wtUrl = pageUrl;
@@ -11,109 +11,64 @@
       "plane",
       "Find your next flight",
       "Economy|Premium economy|Business",
-      4200,
     ],
-    hotels: ["Hotels", "hotel", "Find a hotel", "Standard|Deluxe|Suite", 2500],
+    hotels: ["Hotels", "hotel", "Find a hotel", "Standard|Deluxe|Suite"],
     trains: [
       "Trains",
       "train-front",
       "Search train journeys",
       "Sleeper|AC 3 Tier|AC 2 Tier|AC First Class",
-      480,
     ],
-    buses: ["Buses", "bus", "Find a bus", "Seater|AC seater|AC sleeper", 650],
+    buses: ["Buses", "bus", "Find a bus", "Seater|AC seater|AC sleeper"],
     cabs: [
       "Cabs",
       "car",
       "Plan an intercity ride",
       "Hatchback|Sedan|SUV",
-      2900,
     ],
     holidays: [
       "Holiday Packages",
       "tree-palm",
       "Plan a holiday",
       "3 days|5 days|7 days",
-      8200,
     ],
     homestays: [
       "Homestays",
       "house",
       "Find a homestay",
       "Private room|Entire home|Villa",
-      1950,
     ],
     activities: [
       "Activities",
       "binoculars",
       "Explore local activities",
       "Sightseeing|Food|Outdoors",
-      550,
     ],
   };
   const cities = {
-    Delhi: ["DEL", "New Delhi", 28.61, 77.21],
-    Mumbai: ["BOM", "Maharashtra", 19.08, 72.88],
-    Bengaluru: ["BLR", "Karnataka", 12.97, 77.59],
-    Goa: ["GOI", "Dabolim", 15.38, 73.83],
-    Jaipur: ["JAI", "Rajasthan", 26.91, 75.79],
-    Chennai: ["MAA", "Tamil Nadu", 13.08, 80.27],
-    Kolkata: ["CCU", "West Bengal", 22.57, 88.36],
-    Hyderabad: ["HYD", "Telangana", 17.39, 78.49],
-    Kochi: ["COK", "Kerala", 9.93, 76.27],
-    Pune: ["PNQ", "Maharashtra", 18.52, 73.86],
-    Agra: ["AGR", "Uttar Pradesh", 27.18, 78.01],
-    Ahmedabad: ["AMD", "Gujarat", 23.02, 72.57],
+    Delhi: ["DEL", "New Delhi"],
+    Mumbai: ["BOM", "Maharashtra"],
+    Bengaluru: ["BLR", "Karnataka"],
+    Goa: ["GOI", "Dabolim"],
+    Jaipur: ["JAI", "Rajasthan"],
+    Chennai: ["MAA", "Tamil Nadu"],
+    Kolkata: ["CCU", "West Bengal"],
+    Hyderabad: ["HYD", "Telangana"],
+    Kochi: ["COK", "Kerala"],
+    Pune: ["PNQ", "Maharashtra"],
+    Agra: ["AGR", "Uttar Pradesh"],
+    Ahmedabad: ["AMD", "Gujarat"],
   };
   const $ = (selector) => document.querySelector(selector);
   const icon = (name) =>
     '<svg aria-hidden="true"><use href="' +
-    (cms?.assets || "/") +
+    (config.assets || "/") +
     "icons.svg#" +
     name +
     '"/></svg>';
-  const page = cms?.page || document.body.dataset.page;
+  const page = config.page || document.body.dataset.page;
   const key = page === "home" ? "flights" : page;
   const service = services[key];
-  const heading =
-    {
-      home: "Where are you headed?",
-      planner: "Build your itinerary",
-      "my-trips": "My trips",
-    }[page] ||
-    service?.[2] ||
-    document.title.split(" | ")[0];
-  if (!cms) {
-    const links = Object.entries(services)
-      .map(
-        ([id, [title, image]]) =>
-          '<a href="/' +
-          id +
-          '/" ' +
-          (id === key ? 'aria-current="page"' : "") +
-          ">" +
-          icon(image) +
-          title +
-          "</a>",
-      )
-      .join("");
-    $("header").innerHTML =
-      '<div class="top"><a class="logo" href="/">' +
-      icon("send") +
-      "Wander<span>Trip</span></a>" +
-      '<a href="/planner/">' +
-      icon("map") +
-      'Trip planner</a><a href="/my-trips/">' +
-      icon("luggage") +
-      "My trips</a></div><h1>" +
-      heading +
-      "</h1>";
-    if ($("nav")) $("nav").innerHTML = links;
-    $("footer").innerHTML =
-      "<strong>WanderTrip</strong><div>" +
-      links +
-      "</div>Sample prices in INR for planning only. Confirm schedules and availability with providers.";
-  }
   if (document.body.classList.contains("checkout")) return;
   const results = $("#results");
   const search = $("#search");
@@ -134,22 +89,25 @@
       return false;
     }
   }
+  function openDetails(trip, replace = false) {
+    const id = Array.from(crypto.getRandomValues(new Uint8Array(16)), (n) =>
+      n.toString(16).padStart(2, "0"),
+    ).join("");
+    try {
+      sessionStorage.setItem("wt-trip-" + id, JSON.stringify({ trip }));
+    } catch {
+      alert("Allow storage in this tab to continue.");
+      return;
+    }
+    const url = pageUrl("trip-details", "id=" + id);
+    if (replace) location.replace(url);
+    else location.assign(url);
+  }
   function addDetails(row, trip) {
     const button = document.createElement("button");
     button.className = "view-trip";
     button.textContent = "View details →";
-    button.onclick = () => {
-      const id = Array.from(crypto.getRandomValues(new Uint8Array(16)), (n) =>
-        n.toString(16).padStart(2, "0"),
-      ).join("");
-      try {
-        sessionStorage.setItem("wt-trip-" + id, JSON.stringify({ trip }));
-      } catch {
-        alert("Allow storage in this tab to continue.");
-        return;
-      }
-      location.assign(pageUrl("trip-details", "id=" + id));
-    };
+    button.onclick = () => openDetails(trip);
     row.append(button);
   }
   // Completed demos stay in the current tab. Saved options persist separately.
@@ -217,36 +175,9 @@
     });
   }
   if (page === "planner") return;
-  const explore = $("#explore");
-  if (!cms)
-    explore.innerHTML =
-      '<div class="line"><h2>Popular destinations</h2><a href="/planner/">Trip planner ' +
-      icon("arrow-right") +
-      '</a></div><div class="cards">' +
-      [
-        ["Goa", "Sun & sand"],
-        ["Jaipur", "Royal heritage"],
-        ["Kerala", "Backwaters"],
-        ["Agra", "Historic wonders"],
-      ]
-        .map(
-          ([city, tag]) =>
-            '<a style="background-image:linear-gradient(transparent 25%,#061831e6),url(/' +
-            city.toLowerCase() +
-            '.jpg)" href="/planner/?city=' +
-            city +
-            '"><b>' +
-            city +
-            "</b>" +
-            tag +
-            icon("arrow-right") +
-            "</a>",
-        )
-        .join("") +
-      "</div>";
   if (!service) return;
 
-  const [title, image, , choices, base] = service;
+  const [title, image, , choices] = service;
   const flight = key === "flights";
   const stay = ["hotels", "homestays"].includes(key);
   const cab = key === "cabs";
@@ -387,49 +318,12 @@
   form.oninput = update;
   update();
 
-  const variants = {
-    flights: [
-      "Morning flight · 06:45",
-      "Afternoon flight · 13:20",
-      "Evening flight · 19:10",
-    ],
-    trains: [
-      "Morning express · 07:10",
-      "Intercity express · 14:30",
-      "Overnight express · 21:15",
-    ],
-    buses: [
-      "Early departure · 06:30",
-      "Afternoon service · 14:00",
-      "Night service · 22:00",
-    ],
-    cabs: [
-      "Standard transfer",
-      "Flexible pickup",
-      "Transfer with a sightseeing stop",
-    ],
-    hotels: [
-      "Garden Court · Wi-Fi",
-      "The Courtyard · Breakfast",
-      "Skyline Hotel · Pool & breakfast",
-    ],
-    homestays: [
-      "Orchard House · Garden",
-      "The Veranda · Kitchen",
-      "Sunrise Retreat · Terrace",
-    ],
-    holidays: [
-      "Stay & breakfast",
-      "Stay with sightseeing",
-      "Guided tour with transfers",
-    ],
-    activities: [
-      ["Heritage walk", "Guided city tour", "Private photography tour"],
-      ["Street food walk", "Market tour", "Cooking workshop"],
-      ["Morning walk", "Cycling tour", "Guided nature trail"],
-    ],
-  };
   const money = (value) => "₹" + Math.round(value).toLocaleString("en-IN");
+  const params = new URLSearchParams(location.search);
+  // Static offers use a relative date so a saved link still works next month.
+  if (params.get("departure") === "soon")
+    params.set("departure", iso(today + 2 * day));
+  let featured = params.get("option");
   form.onsubmit = (event) => {
     event.preventDefault();
     // Restore this search when returning from a trip detail page.
@@ -459,14 +353,6 @@
     ]
       .filter(Boolean)
       .join(" · ");
-    let factor = 1;
-    if (from) {
-      const a = cities[from.value],
-        b = cities[to.value];
-      const km = Math.hypot((a[2] - b[2]) * 111, (a[3] - b[3]) * 102);
-      if (flight) factor = 0.65 + km / 3000;
-      else if (key !== "holidays") factor = Math.max(0.6, km / 260);
-    }
     const multiplier =
       (cab ? 1 : stay ? rooms * nights : people) *
       (round() ? 2 : 1) *
@@ -477,26 +363,19 @@
     results.querySelector("p").textContent =
       summary + " · Sample totals only. No live availability or reservations.";
     const list = $("#list");
-    const items =
-      key === "activities"
-        ? variants.activities[type.selectedIndex]
-        : variants[key];
-    const options = cms
-      ? cms.listings.filter(
-          (item) =>
-            (!item.from || item.from === from?.value) &&
-            (!item.to || item.to === to.value) &&
-            (!item.interest || item.interest === type.value),
-        )
-      : items.map((name, i) => ({
-          name,
-          price: base * factor * [1, 1.18, 1.46][i],
-        }));
+    const options = config.listings.filter(
+      (item) =>
+        (!item.from || item.from === from?.value) &&
+        (!item.to || item.to === to.value) &&
+        (!item.interest || item.interest === type.value),
+    );
     if (!options.length) {
       list.textContent =
         "No listings for these choices. Try a different city or category.";
       results.querySelector("select").hidden = true;
     }
+    const requested = featured;
+    featured = null;
     options
       .sort((a, b) => a.price - b.price)
       .forEach(({ name, price, link }) => {
@@ -522,6 +401,10 @@
                 (round() ? " × 2 flights" : ""),
           query: query.toString(),
         };
+        if (requested === name) {
+          openDetails(trip, true);
+          return;
+        }
         const row = document.createElement("article");
         row.innerHTML =
           icon(image) + "<b></b><strong></strong><button></button>";
@@ -557,7 +440,6 @@
     results.scrollIntoView({ block: "center" });
   };
 
-  const params = new URLSearchParams(location.search);
   if (params.has("departure")) {
     for (const field of form.querySelectorAll("select, input[id]")) {
       const value = params.get(field.id);

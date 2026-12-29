@@ -1,21 +1,8 @@
 """Run with python tests/checkout.py after installing Playwright and Chromium."""
 import os
 import shutil
-import threading
-from functools import partial
-from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
-from pathlib import Path
 from playwright.sync_api import sync_playwright
-
-class Handler(SimpleHTTPRequestHandler):
-    def log_message(self, *args):
-        pass
-
-root = Path(__file__).resolve().parents[1] / 'public'
-server = ThreadingHTTPServer(('127.0.0.1', 0), partial(Handler, directory=str(root)))
-threading.Thread(target=server.serve_forever, daemon=True).start()
-base = f'http://127.0.0.1:{server.server_port}/'
-base = os.getenv("TRAVEL_BASE_URL", base)
+from demo import base, server
 
 
 def check(browser, width):

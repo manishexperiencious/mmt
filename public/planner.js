@@ -1,42 +1,5 @@
 (() => {
-  const destinations = window.wtConfig?.destinations ?? {
-    Agra: {
-      theme: "Mughal gardens and monuments",
-      stops: [
-        "Visit the Taj Mahal at sunrise and explore Agra Fort. The Taj Mahal is closed on Fridays.",
-        "Take a day trip to Fatehpur Sikri and walk through the palace courtyards.",
-        "Visit the tomb of Itmad-ud-Daulah and watch the sunset from Mehtab Bagh.",
-        "Explore Akbar’s tomb at Sikandra and sample petha in the old city.",
-      ],
-    },
-    Goa: {
-      theme: "Beaches & coastal villages",
-      stops: [
-        "Walk through the colourful lanes of Fontainhas and spend sunset at Miramar Beach.",
-        "Start at Fort Aguada, then follow the coast to Candolim for lunch and a swim.",
-        "Visit the churches of Old Goa and take the ferry to Divar Island.",
-        "Head south to explore the old houses of Chandor and finish at Benaulim Beach.",
-      ],
-    },
-    Jaipur: {
-      theme: "Palaces & pink sandstone",
-      stops: [
-        "Photograph Hawa Mahal in the morning, then visit City Palace and Jantar Mantar.",
-        "Explore Amber Fort early and stop at the Jal Mahal lakeside promenade on the way back.",
-        "Browse textiles in Bapu Bazaar and head up to Nahargarh Fort before sunset.",
-        "Visit Albert Hall Museum and spend the afternoon at the Patrika Gate gardens.",
-      ],
-    },
-    Kerala: {
-      theme: "Backwaters & houseboats",
-      stops: [
-        "Start in Fort Kochi with a waterfront walk and a visit to the cafés on Princess Street.",
-        "Travel to Alleppey and take a canoe through the village canals.",
-        "Spend the morning at Marari Beach and return to Alleppey for a sunset boat ride.",
-        "Stop at the Kerala Folklore Museum on the way back to Kochi.",
-      ],
-    },
-  };
+  const destinations = window.wtConfig.destinations;
 
   const form = document.querySelector("#search form");
   const place = document.querySelector("#place");

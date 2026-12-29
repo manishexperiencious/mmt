@@ -31,7 +31,7 @@
     panel.querySelector("p").textContent = message;
     panel.querySelector("a").href = window.wtUrl("home");
     panel.querySelector("a:last-child").href = window.wtUrl("my-trips");
-    $("main").replaceChildren(panel);
+    $("#flow").replaceWith(panel);
   }
   function persist(data) {
     try {

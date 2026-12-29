@@ -14,6 +14,15 @@ Extract the outer WanderTrip-WordPress.zip once. Keep the three smaller ZIP file
 
 The parent theme may suggest importing another demo or adding Tourfic or WooCommerce. Skip those steps for this site. Keep the parent installed when updating the child.
 
+## Share a temporary Local preview
+
+1. In Local, start the site you want to share. If you have both `waandertrip.local` and `wandertrip.local`, check the selected domain and click **Open site** first.
+2. Sign in to a free Local account using the profile icon. Select the site and click **Enable** next to **Live Link** or open **Tools → Live Links**.
+3. On the other computer, open the generated HTTPS URL and enter the Live Link credentials when prompted. Share those preview details privately. Keep WordPress admin and Local account passwords to yourself.
+4. Keep the original PC awake, connected to the internet and running Local with the site started. Disable the Live Link after the preview.
+
+The second computer only needs a browser. Saved trips and demo confirmations stay in the original browser. A GitHub push does not transfer a Local database or enable a Live Link.
+
 ## Edit the site
 
 - **Settings → General** controls the site name. Use the WordPress custom logo setting to replace the text logo.
@@ -28,7 +37,7 @@ Search and choose **View details**, then **Continue to travellers** and **Fill s
 
 This demo has no live supplier connection, real payment handling, ticket issuance or central booking records. Prices are examples adjusted for quantity and class. No real customer data is needed. Saved options stay in that browser profile. Completed demos stay in the tab session. The setup button can be used again to restore missing pages without replacing unrelated pages or importing the initial examples twice.
 
-## Updating an existing WanderTrip site to child theme 1.2
+## Updating an existing WanderTrip site to child theme 1.3.1
 
 Back up any changes you made directly to the child theme files. Under Appearance → Themes → Add New Theme → Upload Theme choose ota-travelfic-child.zip, click Install Now, then Replace current with uploaded. Keep the parent and OTA Core installed. The existing travel pages and catalogue are reused. Refresh the site after installation.
 
