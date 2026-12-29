@@ -8,7 +8,7 @@ if (!function_exists('is_plugin_active')) {
     require_once ABSPATH . 'wp-admin/includes/plugin.php';
 }
 
-const WT_VERSION = '1.2.0';
+const WT_VERSION = '1.3.0';
 const WT_SERVICES = [
     'flights'=>['Flights','plane'], 'hotels'=>['Hotels','hotel'],
     'trains'=>['Trains','train-front'], 'buses'=>['Buses','bus'],
@@ -59,6 +59,12 @@ function wt_destinations(): array {
             'image'=>get_the_post_thumbnail_url($place,'large') ?: wt_assets().$image,
         ];
     }
+    foreach (require __DIR__.'/guides.php' as $city=>$guide) {
+        if (!isset($guides[$city])) {
+            $guide['image']=get_stylesheet_directory_uri().'/assets/discover/'.strtolower($city).'.jpg';
+            $guides[$city]=$guide;
+        }
+    }
     return $guides;
 }
 
@@ -94,6 +100,10 @@ add_action('wp_enqueue_scripts', static function () {
     wp_enqueue_style('wt-child',get_stylesheet_uri(),['wt-app'],WT_VERSION);
     if ($checkout) wp_enqueue_style('wt-checkout',$base.'checkout.css',['wt-app'],WT_VERSION);
     wp_enqueue_script('wt-modules',get_stylesheet_directory_uri().'/assets/modules.js',[],WT_VERSION,true);
+    if ($page==='home') {
+        wp_enqueue_style('wt-discover',get_stylesheet_directory_uri().'/assets/discover.css',['wt-child'],WT_VERSION);
+        wp_enqueue_script('wt-discover',get_stylesheet_directory_uri().'/assets/discover.js',[],WT_VERSION,true);
+    }
     if ($page==='listing') return;
     $urls = [];
     foreach (Travel::pages() as $key=>$id) $urls[$key]=wt_url($key);

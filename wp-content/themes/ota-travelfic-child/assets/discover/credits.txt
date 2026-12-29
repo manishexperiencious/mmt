@@ -1,0 +1,13 @@
+delhi https://images.unsplash.com/photo-1587474260584-136574528ed5
+mumbai https://images.unsplash.com/photo-1570168007204-dfb528c6958f
+amritsar https://images.unsplash.com/photo-1514222134-b57cbb8ce073
+bengaluru https://images.unsplash.com/photo-1596176530529-78163a4f7af2
+pinkcity https://images.unsplash.com/photo-1477587458883-47145ed94245
+suite https://images.unsplash.com/photo-1611892440504-42a792e24d32
+resort https://images.unsplash.com/photo-1571896349842-33c89424de2d
+room https://images.unsplash.com/photo-1566665797739-1674de7a421a
+pool https://images.unsplash.com/photo-1542314831-068cd1dbfeeb
+terrace https://images.unsplash.com/photo-1445019980597-93fa8acb246c
+beach https://images.unsplash.com/photo-1507525428034-b723cf961d3e
+canal https://images.unsplash.com/photo-1593693397690-362cb9666fc2
+air https://images.unsplash.com/photo-1500835556837-99ac94a94552

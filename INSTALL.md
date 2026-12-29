@@ -35,3 +35,11 @@ Back up any changes you made directly to the child theme files. Under Appearance
 - Choose FAQs → Add New. Use the question as the title and write the answer in the editor. Under Show on website select a service, Homepage or All travel pages, then publish. Internal only keeps the entry off the website.
 - A featured image on a travel page replaces its default hero photograph. Featured images on destination posts control the guide cards.
 - Route shortcuts use the current search dates, passenger count and class. The budget estimator uses manually entered group costs. Budget and checklist changes last until the page reloads.
+
+## Homepage update 1.3
+
+Replace only the child theme ZIP as described above. No new page setup or sample import is required. The homepage includes a swipeable offers carousel with category filters, featured hotels, holiday packages and destination guides. View all expands each section in place.
+
+Published WordPress offers appear first. The theme adds sample promotions from the current catalogue. Hotel and package prices come from their WordPress listings. City-neutral listings can appear in multiple cities. Set a destination on a listing to restrict it to that city. Use a featured image to replace the default artwork. Details opens the individual listing and Compare searches the city for dates starting two days ahead.
+
+Delhi, Mumbai, Amritsar and Bengaluru guides are included in the theme. A published Destination using the same title and at least one itinerary day takes precedence. The catalogue's search cities are separate from the itinerary guides.

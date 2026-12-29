@@ -25,11 +25,14 @@ if (!$photo && isset($intro[$service]) && $service!=='flights') $photo=get_style
     </a>
     <details id="wt-menu"><summary>Explore ▾</summary>
       <div class="wt-menu-box"><?php wt_nav(); ?>
+        <a href="<?php echo esc_url(wt_url('home').'#offers'); ?>">Offers</a>
+        <a href="<?php echo esc_url(wt_url('home').'#destinations'); ?>">Destinations</a>
         <a href="<?php echo esc_url(wt_url('planner')); ?>">Trip planner</a>
         <a href="#faq">Help &amp; FAQs</a>
       </div>
     </details>
-    <a class="wide" href="<?php echo esc_url(wt_url('home').'#explore'); ?>">Destinations</a>
+    <a class="wide" href="<?php echo esc_url(wt_url('home').'#offers'); ?>">Offers</a>
+    <a class="wide" href="<?php echo esc_url(wt_url('home').'#destinations'); ?>">Destinations</a>
     <a class="wide" href="<?php echo esc_url(wt_url('planner')); ?>"><?php echo wt_icon('map'); ?>Trip planner</a>
     <a class="wide" href="#faq"><?php echo wt_icon('circle-help'); ?>Help</a>
     <a href="<?php echo esc_url(wt_url('my-trips')); ?>"><?php echo wt_icon('luggage'); ?>My trips</a>

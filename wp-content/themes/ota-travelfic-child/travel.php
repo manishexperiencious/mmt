@@ -25,20 +25,9 @@ get_header();
         </section>
         <section id="results" hidden></section>
         <section id="explore">
+        <?php if ($key==='home') get_template_part('template-parts/discover'); ?>
         <?php if (isset(WT_SERVICES[$key]) || $key==='home') get_template_part('template-parts/shortcuts'); ?>
-        <?php if ($key==='home' && ($offers=Travel::published('ota_offer'))) : ?>
-            <h2>Offers &amp; deals</h2>
-            <div class="wt-offers">
-            <?php foreach ($offers as $offer) : ?>
-                <a class="panel" href="<?php echo esc_url(get_permalink($offer)); ?>">
-                    <?php echo get_the_post_thumbnail($offer,'medium'); ?>
-                    <strong><?php echo esc_html($offer->post_title); ?></strong>
-                    <p><?php echo esc_html(get_the_excerpt($offer)); ?></p>
-                </a>
-            <?php endforeach; ?>
-            </div>
-        <?php endif; ?>
-        <?php if ($key!=='planner' && ($places=wt_destinations())) : ?>
+        <?php if (!in_array($key,['planner','home'],true) && ($places=wt_destinations())) : ?>
             <div class="line"><h2>Popular destinations</h2><a href="<?php echo esc_url(wt_url('planner')); ?>">Trip planner <?php echo wt_icon('arrow-right'); ?></a></div>
             <div class="cards">
             <?php foreach ($places as $city=>$guide) : ?>
