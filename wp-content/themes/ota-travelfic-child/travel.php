@@ -8,7 +8,7 @@ get_header();
 <?php while (have_posts()) : the_post(); ?>
     <?php if (trim(get_the_content()) !== '' || $key==='listing') : ?>
         <section class="panel editorial">
-            <?php the_post_thumbnail('large'); the_content(); ?>
+            <?php the_content(); ?>
             <?php if ($key==='listing') :
                 $service = array_search(get_post_type(),Travel::TYPES,true);
                 $target = $service ?: (get_post_type()==='ota_destination'?'planner':'home'); ?>
@@ -25,6 +25,7 @@ get_header();
         </section>
         <section id="results" hidden></section>
         <section id="explore">
+        <?php if (isset(WT_SERVICES[$key]) || $key==='home') get_template_part('template-parts/shortcuts'); ?>
         <?php if ($key==='home' && ($offers=Travel::published('ota_offer'))) : ?>
             <h2>Offers &amp; deals</h2>
             <div class="wt-offers">
@@ -50,6 +51,8 @@ get_header();
         <?php endif; ?>
         </section>
     <?php endif; ?>
+    <?php if (isset(WT_SERVICES[$key]) || in_array($key, ["home","planner"], true)) get_template_part("template-parts/tools"); ?>
+    <?php get_template_part("template-parts/faq"); ?>
 <?php endwhile; ?>
 </main>
 <?php get_footer(); ?>

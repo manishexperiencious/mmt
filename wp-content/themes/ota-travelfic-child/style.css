@@ -2,22 +2,495 @@
 Theme Name: WanderTrip OTA (Travelfic Child)
 Description: Travel search, itinerary planning and demo checkout with WanderTrip OTA Core.
 Template: travelfic
-Version: 1.1.0
+Version: 1.2.0
 Requires at least: 6.5
 Requires PHP: 8.1
 License: GNU General Public License v2 or later
 Text Domain: ota-travelfic-child
 */
-#page .logo img {width:auto;max-width:140px;max-height:44px}
-#page .logo {overflow:hidden;white-space:nowrap}
-#page .skip-link:not(:focus) {position:absolute;left:-9999px}
-#page .editorial {margin-bottom:22px;padding:24px}
-#page .editorial img {max-width:100%;height:auto}
-#page .cards a {isolation:isolate;overflow:hidden}
-#page .cards img,#page .cards a:before {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
-#page .cards a:before {content:"";background:linear-gradient(transparent 24%,#041531ed);z-index:-1}
-.wt-more {display:block;font-size:13px;margin-top:5px}
-.wt-offers {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:18px;margin:16px 0 36px}
-.wt-offers a {padding:18px}
-.wt-offers img {display:block;width:100%;object-fit:cover;height:150px;margin-bottom:10px}
-.wt-offers p {font-weight:400;margin:6px 0}
+#page .logo img {
+  width: auto;
+  max-width: 140px;
+  max-height: 44px;
+}
+#page .logo {
+  overflow: hidden;
+  white-space: nowrap;
+}
+#page .skip-link:not(:focus) {
+  position: absolute;
+  left: -9999px;
+}
+#page .editorial {
+  margin-bottom: 22px;
+  padding: 24px;
+}
+#page .editorial img {
+  max-width: 100%;
+  height: auto;
+}
+#page .cards a {
+  isolation: isolate;
+  overflow: hidden;
+}
+#page .cards img,
+#page .cards a:before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+#page .cards a:before {
+  content: "";
+  background: linear-gradient(transparent 24%, #041531ed);
+  z-index: -1;
+}
+.wt-more {
+  display: block;
+  font-size: 13px;
+  margin-top: 5px;
+}
+.wt-offers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: 18px;
+  margin: 16px 0 36px;
+}
+.wt-offers a {
+  padding: 18px;
+}
+.wt-offers img {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+  height: 150px;
+  margin-bottom: 10px;
+}
+.wt-offers p {
+  font-weight: 400;
+  margin: 6px 0;
+}
+body:before {
+  display: none;
+}
+body {
+  position: relative;
+  isolation: isolate;
+}
+#page .wt-bar,
+#page .wt-foot {
+  width: 100%;
+  max-width: none;
+  background: #071d3d;
+  color: white;
+}
+#page .wt-bar {
+  position: sticky;
+  top: 0;
+  z-index: 80;
+  box-shadow: 0 3px 14px #06172e24;
+}
+.admin-bar #page .wt-bar {
+  top: 32px;
+}
+.top,
+.wt-hero,
+.wt-foot section {
+  width: min(1160px, 92%);
+  margin: auto;
+}
+.top {
+  height: 74px;
+  gap: 26px;
+}
+.top a,
+#wt-menu summary {
+  font-size: 14px;
+  font-weight: 600;
+}
+.top .logo {
+  font-size: 25px;
+}
+#wt-menu {
+  position: relative;
+}
+#wt-menu summary,
+#faq summary {
+  cursor: pointer;
+  list-style: none;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+.wt-menu-box {
+  position: absolute;
+  top: 36px;
+  left: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 370px;
+  background: white;
+  padding: 12px;
+  box-shadow: 0 14px 42px #04183538;
+  border-radius: 15px;
+}
+.top .wt-menu-box a {
+  color: var(--ink);
+  padding: 12px;
+  border: none;
+  background: none;
+  border-radius: 9px;
+}
+.top .wt-menu-box a:hover {
+  background: #edf6ff;
+}
+.wt-hero {
+  padding: 38px 0 46px;
+  color: white;
+}
+.wt-hero img,
+.wt-hero:before {
+  position: absolute;
+  inset: 0 0 auto;
+  width: 100%;
+  height: 445px;
+  z-index: -2;
+  object-fit: cover;
+}
+.wt-hero:before {
+  content: "";
+  z-index: -1;
+  background: linear-gradient(95deg, #041b3efa, #06254caf 48%, #081f421a);
+}
+#page .wt-hero h1 {
+  margin: 0;
+  font-size: clamp(32px, 3.4vw, 46px);
+}
+.wt-hero p {
+  font-size: 17px;
+  color: #eff6ff;
+  margin: 8px 0 0;
+}
+.checkout .wt-hero,
+.wt-listing .wt-hero {
+  padding: 26px 0;
+}
+.checkout .wt-hero img,
+.checkout .wt-hero:before,
+.wt-listing .wt-hero img,
+.wt-listing .wt-hero:before {
+  height: 300px;
+}
+#page [id] {
+  scroll-margin-top: 125px;
+}
+.wt-quick,
+.wt-tools,
+.wt-banner,
+#faq {
+  margin-bottom: 40px;
+}
+#wt-routes,
+.wt-tools {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+#wt-routes button {
+  background: white;
+  border: 1px solid #dfe6f2;
+  border-radius: 16px;
+  padding: 21px;
+  justify-content: start;
+  text-align: left;
+  gap: 15px;
+  box-shadow: 0 4px 12px #21365506;
+}
+#wt-routes button[hidden] {
+  display: none;
+}
+#wt-routes span {
+  color: var(--ink);
+  font-size: 17px;
+}
+#wt-routes small {
+  font-weight: 400;
+}
+#wt-routes svg:first-child {
+  padding: 11px;
+  width: 46px;
+  height: 46px;
+  background: #eaf3ff;
+  border-radius: 50%;
+}
+#wt-routes svg:last-child {
+  margin-left: auto;
+}
+#wt-routes button:hover {
+  border-color: #528edb;
+  filter: none;
+  transform: translateY(-2px);
+}
+.wt-tools {
+  grid-template-columns: 1fr 1fr;
+  margin-top: 40px;
+}
+.wt-tools > div,
+#faq {
+  padding: 30px;
+}
+.wt-tools p,
+#faq p {
+  margin: 6px 0 20px;
+}
+.wt-costs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.wt-costs label {
+  font-size: 14px;
+  color: #40516b;
+  min-width: 0;
+}
+.wt-costs input[type="number"] {
+  font-size: 18px;
+  border: 1px solid var(--line);
+  padding: 9px 12px;
+  border-radius: 9px;
+  cursor: text;
+}
+#budget output {
+  display: block;
+  margin: 13px 0;
+  font-size: 18px;
+  font-weight: bold;
+}
+.wt-check label {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  border-bottom: 1px solid var(--line);
+  padding: 18px 0;
+  cursor: pointer;
+  font-size: 16px;
+}
+.wt-check input[type="checkbox"] {
+  width: 20px;
+  flex: none;
+  height: 20px;
+  accent-color: #087958;
+  margin: 0;
+}
+.wt-check input:checked + span {
+  text-decoration: line-through;
+  color: #087958;
+}
+.wt-check a,
+.wt-banner a {
+  display: inline-block;
+  margin-top: 24px;
+  background: var(--blue);
+  color: white;
+  padding: 12px 20px;
+  border-radius: 30px;
+}
+.wt-banner {
+  background:
+    linear-gradient(90deg, #041937ed, #02153018),
+    url(assets/scenes/holidays.jpg) center 61% / cover;
+  padding: 40px;
+  border-radius: 20px;
+  color: white;
+}
+.wt-banner h2 {
+  font-size: 32px;
+}
+.wt-banner p {
+  color: white;
+  margin: 8px 0 0;
+  max-width: 390px;
+  font-size: 17px;
+}
+.wt-banner a {
+  background: white;
+  color: #093e82;
+}
+#faq {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 38px;
+  margin-top: 36px;
+}
+#faq details {
+  border-bottom: 1px solid var(--line);
+}
+#faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-weight: bold;
+  font-size: 16px;
+  padding: 16px 0;
+}
+#faq summary:after {
+  content: "+";
+  font-size: 24px;
+  color: var(--blue);
+}
+#faq details[open] summary:after {
+  content: "−";
+}
+#faq p {
+  line-height: 1.7;
+}
+#page .wt-foot {
+  padding: 52px 0 24px;
+}
+.wt-foot section {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr 1fr 1fr;
+  gap: 40px;
+}
+.wt-foot div {
+  display: block;
+  margin: 0;
+}
+.wt-foot strong {
+  display: block;
+  font-size: 23px;
+}
+.wt-foot strong svg {
+  display: inline-block;
+  color: #70ccff;
+}
+.wt-foot p,
+.wt-foot a,
+.wt-bottom {
+  color: #c1d2e9;
+  line-height: 1.6;
+}
+.wt-foot a {
+  display: block;
+  font-weight: 400;
+  margin: 8px 0;
+}
+.wt-foot a:hover {
+  color: white;
+}
+.wt-foot b {
+  display: block;
+  font-size: 16px;
+  margin-bottom: 17px;
+}
+.wt-foot div:first-child a {
+  color: #7dcfff;
+  font-weight: bold;
+}
+.wt-foot .wt-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid #ffffff30;
+  margin-top: 32px;
+  padding-top: 18px;
+  font-size: 13px;
+}
+@media (max-width: 950px) {
+  .top .wide {
+    display: none;
+  }
+  #wt-menu .wt-menu-box {
+    left: auto;
+    right: -60px;
+    width: min(370px, 89vw);
+  }
+  #wt-routes {
+    grid-template-columns: 1fr 1fr;
+  }
+  .wt-foot section {
+    grid-template-columns: 1fr 1fr;
+  }
+  .wt-tools {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 782px) {
+  .admin-bar #page .wt-bar {
+    top: 46px;
+  }
+}
+@media (max-width: 660px) {
+  .top {
+    gap: 13px;
+    height: 62px;
+  }
+  .top .logo {
+    font-size: 18px;
+  }
+  .top a,
+  #wt-menu summary {
+    font-size: 12px;
+  }
+  #wt-menu .wt-menu-box {
+    position: fixed;
+    inset: auto 4% auto;
+    width: 92%;
+    margin-top: 18px;
+  }
+  .wt-hero {
+    padding: 28px 0;
+  }
+  .wt-hero p {
+    font-size: 15px;
+    max-width: 86%;
+  }
+  .wt-hero img,
+  .wt-hero:before {
+    height: 340px;
+  }
+  .wt-hero:before {
+    background: linear-gradient(90deg, #041b3ef2, #06254c70);
+  }
+  #wt-routes,
+  #faq {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  #wt-routes button {
+    padding: 13px;
+  }
+  .wt-tools > div,
+  #faq,
+  .wt-banner {
+    padding: 19px;
+  }
+  .wt-foot section {
+    gap: 24px;
+  }
+  .wt-foot div:first-child {
+    grid-column: 1/-1;
+  }
+  .wt-foot .wt-bottom {
+    align-items: start;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .wt-tools,
+  .wt-quick,
+  .wt-banner {
+    margin-bottom: 26px;
+  }
+  #wt-all {
+    white-space: nowrap;
+    font-size: 13px;
+  }
+}
+@media (max-width: 600px) {
+  .admin-bar #page .wt-bar {
+    top: 0;
+  }
+}

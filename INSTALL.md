@@ -27,3 +27,11 @@ The parent theme may suggest importing another demo or adding Tourfic or WooComm
 Search and choose **View details**, then **Continue to travellers** and **Fill sample names**. Review the simulated method, accept its terms and finish. Download the sample summary or reopen it from **My trips** in the same tab.
 
 This demo has no live supplier connection, real payment handling, ticket issuance or central booking records. Prices are examples adjusted for quantity and class. No real customer data is needed. Saved options stay in that browser profile. Completed demos stay in the tab session. The setup button can be used again to restore missing pages without replacing unrelated pages or importing the initial examples twice.
+
+## Updating an existing WanderTrip site to child theme 1.2
+
+Back up any changes you made directly to the child theme files. Under Appearance → Themes → Add New Theme → Upload Theme choose ota-travelfic-child.zip, click Install Now, then Replace current with uploaded. Keep the parent and OTA Core installed. The existing travel pages and catalogue are reused. Refresh the site after installation.
+
+- Choose FAQs → Add New. Use the question as the title and write the answer in the editor. Under Show on website select a service, Homepage or All travel pages, then publish. Internal only keeps the entry off the website.
+- A featured image on a travel page replaces its default hero photograph. Featured images on destination posts control the guide cards.
+- Route shortcuts use the current search dates, passenger count and class. The budget estimator uses manually entered group costs. Budget and checklist changes last until the page reloads.

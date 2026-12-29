@@ -8,7 +8,7 @@ if (!function_exists('is_plugin_active')) {
     require_once ABSPATH . 'wp-admin/includes/plugin.php';
 }
 
-const WT_VERSION = '1.1.0';
+const WT_VERSION = '1.2.0';
 const WT_SERVICES = [
     'flights'=>['Flights','plane'], 'hotels'=>['Hotels','hotel'],
     'trains'=>['Trains','train-front'], 'buses'=>['Buses','bus'],
@@ -93,6 +93,7 @@ add_action('wp_enqueue_scripts', static function () {
     wp_enqueue_style('wt-app',$base.'travel.css',[],WT_VERSION);
     wp_enqueue_style('wt-child',get_stylesheet_uri(),['wt-app'],WT_VERSION);
     if ($checkout) wp_enqueue_style('wt-checkout',$base.'checkout.css',['wt-app'],WT_VERSION);
+    wp_enqueue_script('wt-modules',get_stylesheet_directory_uri().'/assets/modules.js',[],WT_VERSION,true);
     if ($page==='listing') return;
     $urls = [];
     foreach (Travel::pages() as $key=>$id) $urls[$key]=wt_url($key);
@@ -120,5 +121,27 @@ add_action('admin_notices',static function () {
 add_action('current_screen', static function ($screen) {
     if ($screen->id==='toplevel_page_wandertrip' || str_starts_with($screen->post_type ?? '', 'ota_')) {
         remove_action('admin_notices','travelfic_starter_template_activation_admin_notice');
+    }
+});
+
+// Existing FAQ posts stay internal until an editor chooses a public placement.
+add_action('add_meta_boxes_ota_faq', static function () {
+    add_meta_box('wt_placement', 'Show on website', static function ($post) {
+        wp_nonce_field('wt_faq_'.$post->ID, 'wt_faq_token');
+        $current = get_post_meta($post->ID, '_wt_placement', true);
+        echo '<label>Display this published FAQ on <select name="wt_placement">';
+        foreach ([''=>'Internal only','all'=>'All travel pages','home'=>'Homepage'] + array_map(static fn($service) => $service[0], WT_SERVICES) as $key=>$name) {
+            printf('<option value="%s" %s>%s</option>',esc_attr($key),selected($current,$key,false),esc_html($name));
+        }
+        echo '</select></label>';
+    }, 'ota_faq', 'side');
+});
+add_action('save_post_ota_faq', static function ($id) {
+    if (!isset($_POST['wt_faq_token'], $_POST['wt_placement']) || !current_user_can('edit_post',$id)
+        || wp_is_post_autosave($id) || wp_is_post_revision($id)
+        || !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['wt_faq_token'])),'wt_faq_'.$id)) return;
+    $choice = sanitize_key(wp_unslash($_POST['wt_placement']));
+    if (isset(WT_SERVICES[$choice]) || in_array($choice,['','home','all'],true)) {
+        update_post_meta($id,'_wt_placement',$choice);
     }
 });
