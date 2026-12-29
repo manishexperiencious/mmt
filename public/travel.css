@@ -586,3 +586,48 @@ body[data-page="homestays"] .primary {
     justify-content: flex-start;
   }
 }
+
+article .view-trip {
+  background: var(--blue);
+  color: white;
+}
+article button,
+article strong {
+  flex-shrink: 0;
+}
+article > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 850px) {
+  article {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  article > div,
+  article > b {
+    flex: 1 1 75%;
+  }
+  article > strong {
+    margin-left: 0;
+    margin-right: auto;
+  }
+  article button {
+    padding: 10px 13px;
+  }
+}
+@media (max-width: 550px) {
+  article > div {
+    flex-basis: 100%;
+  }
+  article > strong {
+    flex-basis: 100%;
+  }
+}
+#search section article a {
+  margin-left: auto;
+  white-space: nowrap;
+}
+#search section {
+  margin-bottom: 26px;
+}

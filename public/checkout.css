@@ -1,0 +1,273 @@
+.checkout:before {
+  height: 324px;
+}
+.checkout main {
+  max-width: 1050px;
+}
+.checkout header {
+  max-width: 1050px;
+}
+.checkout h1 {
+  font-size: clamp(30px, 4vw, 44px);
+  margin: 16px 0 24px;
+}
+.steps,
+.columns,
+.actions,
+.price,
+.review,
+.method,
+.agree {
+  display: flex;
+  align-items: center;
+}
+.steps {
+  list-style: none;
+  padding: 20px 4%;
+  margin: 0 auto 22px;
+  justify-content: space-between;
+}
+.steps li {
+  color: #5d718d;
+  font-weight: bold;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.steps li:before {
+  content: attr(data-number);
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #edf2f9;
+  width: 32px;
+  height: 32px;
+}
+.steps [aria-current] {
+  color: var(--blue);
+}
+.steps [aria-current]:before {
+  background: var(--blue);
+  color: white;
+}
+.steps .done:before,
+.tick {
+  background: #dbf6ed;
+  color: #087c58;
+}
+.columns {
+  align-items: start;
+  gap: 24px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+}
+.checkout .content,
+.checkout aside {
+  padding: 30px;
+  overflow-wrap: anywhere;
+}
+.checkout aside {
+  border-top: 5px solid var(--blue);
+}
+.tag {
+  font-size: 11px;
+  letter-spacing: 1.4px;
+  color: #0757bd;
+  font-weight: bold;
+}
+.checkout aside h2 {
+  margin-top: 10px;
+  font-size: 24px;
+}
+.price,
+.review,
+.actions {
+  justify-content: space-between;
+  gap: 12px;
+}
+.price {
+  border-top: 1px dashed var(--line);
+  padding: 13px 0;
+}
+.price strong {
+  font-size: 19px;
+  white-space: nowrap;
+}
+.return,
+.restart {
+  display: inline-block;
+  margin-bottom: 14px;
+}
+.restart {
+  margin: 18px 0 0;
+}
+dl {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  margin: 18px 0;
+}
+dt,
+dd {
+  margin: 0;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+dt {
+  color: #50617b;
+}
+dd {
+  font-weight: bold;
+}
+.notice {
+  padding: 16px;
+  border-radius: 12px;
+  background: #eff6ff;
+  color: #24466b;
+}
+.actions {
+  border-top: 1px solid var(--line);
+  margin-top: 23px;
+  padding-top: 23px;
+  flex-wrap: wrap;
+}
+.action {
+  background: linear-gradient(110deg, #087bec, #084ed7);
+  color: white;
+  border-radius: 28px;
+  padding: 14px 23px;
+  font-weight: bold;
+  margin-left: auto;
+  text-align: center;
+}
+.action:hover {
+  text-decoration: none;
+  filter: brightness(0.92);
+}
+#names {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  margin: 24px 0 14px;
+}
+#names label {
+  font-size: 14px;
+  font-weight: bold;
+}
+#names input {
+  font: inherit;
+  font-weight: 400;
+  letter-spacing: 0;
+  border: 1px solid #b8c6d9;
+  border-radius: 10px;
+  padding: 13px;
+  font-size: 16px;
+}
+fieldset {
+  border: none;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+legend,
+h3 {
+  font-weight: bold;
+  font-size: 18px;
+  margin: 8px 0;
+  padding: 0;
+}
+.method {
+  padding: 13px;
+  gap: 8px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  margin-bottom: 9px;
+  cursor: pointer;
+  font-weight: bold;
+}
+.method:has(:checked) {
+  background: #eff6ff;
+  border-color: var(--blue);
+}
+.method small {
+  margin: 0 0 0 auto;
+  font-weight: normal;
+}
+.agree {
+  align-items: start;
+  gap: 10px;
+  cursor: pointer;
+  font-weight: bold;
+}
+.agree input[type="checkbox"] {
+  margin: 2px 0 0;
+  flex: none;
+  height: 18px;
+  width: 18px;
+  accent-color: var(--blue);
+}
+.tick {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  font-size: 30px;
+  border-radius: 50%;
+  margin-bottom: 16px;
+}
+@media (max-width: 760px) {
+  .columns {
+    grid-template-columns: 100%;
+    gap: 14px;
+  }
+  .checkout aside {
+    grid-row: 1;
+    padding: 16px 19px;
+    border-width: 3px;
+  }
+  .checkout aside h2 {
+    font-size: 21px;
+    margin: 3px 0;
+  }
+  .checkout aside p {
+    margin: 4px 0;
+    font-size: 14px;
+  }
+  .price {
+    padding: 5px 0;
+    font-size: 13px;
+  }
+  .price strong {
+    font-size: 16px;
+  }
+  .steps {
+    padding: 12px 4%;
+    margin-bottom: 14px;
+  }
+  .steps li {
+    font-size: 12px;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .steps li:before {
+    width: 25px;
+    height: 25px;
+  }
+  .checkout .content {
+    padding: 20px 16px;
+  }
+  dt,
+  dd {
+    font-size: 14px;
+  }
+  .actions {
+    flex-direction: column-reverse;
+  }
+  .action {
+    width: 100%;
+  }
+  .method {
+    font-size: 14px;
+    padding: 11px 8px;
+  }
+}

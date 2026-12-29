@@ -70,7 +70,9 @@
       home: "Where are you headed?",
       planner: "Build your itinerary",
       "my-trips": "My trips",
-    }[page] || service[2];
+    }[page] ||
+    service?.[2] ||
+    document.title.split(" | ")[0];
   const links = Object.entries(services)
     .map(
       ([id, [title, image]]) =>
@@ -95,11 +97,12 @@
     "My trips</a></div><h1>" +
     heading +
     "</h1>";
-  $("nav").innerHTML = links;
+  if ($("nav")) $("nav").innerHTML = links;
   $("footer").innerHTML =
     "<strong>WanderTrip</strong><div>" +
     links +
     "</div>Sample prices in INR for planning only. Confirm schedules and availability with providers.";
+  if (document.body.classList.contains("checkout")) return;
   const results = $("#results");
   const search = $("#search");
   const storageKey = "wandertrip-v1";
@@ -118,6 +121,55 @@
       alert("Enable browser storage to save your trips.");
       return false;
     }
+  }
+  function addDetails(row, trip) {
+    const button = document.createElement("button");
+    button.className = "view-trip";
+    button.textContent = "View details →";
+    button.onclick = () => {
+      const id = Array.from(crypto.getRandomValues(new Uint8Array(16)), (n) =>
+        n.toString(16).padStart(2, "0"),
+      ).join("");
+      try {
+        sessionStorage.setItem("wt-trip-" + id, JSON.stringify({ trip }));
+      } catch {
+        alert("Allow storage in this tab to continue.");
+        return;
+      }
+      location.assign("/trip-details/?id=" + id);
+    };
+    row.append(button);
+  }
+  // Completed demos stay in the current tab. Saved options persist separately.
+  function showSummaries() {
+    const prefix = "wt-trip-";
+    const section = document.createElement("section");
+    section.innerHTML =
+      "<h2>Demo confirmations</h2><p>Available in this tab only. No reservations or payments were made.</p>";
+    let keys;
+    try {
+      keys = Object.keys(sessionStorage).filter((k) => k.startsWith(prefix));
+    } catch {
+      return;
+    }
+    for (const k of keys) {
+      let record;
+      try {
+        record = JSON.parse(sessionStorage.getItem(k));
+      } catch {
+        continue;
+      }
+      if (!record?.receipt || !record.trip) continue;
+      const row = document.createElement("article");
+      row.innerHTML = "<div><b></b><p></p></div><a>View summary →</a>";
+      row.querySelector("b").textContent = record.trip.title;
+      row.querySelector("p").textContent =
+        record.receipt.reference + " · " + record.trip.summary;
+      row.querySelector("a").href =
+        "/confirmation/?id=" + encodeURIComponent(k.slice(prefix.length));
+      section.append(row);
+    }
+    if (section.querySelector("article")) search.prepend(section);
   }
   function renderSaved() {
     const trips = saved();
@@ -139,10 +191,17 @@
         trips.splice(index, 1);
         if (save(trips)) renderSaved();
       };
+      addDetails(row, trip);
       search.append(row);
     });
+    showSummaries();
   }
-  if (page === "my-trips") renderSaved();
+  if (page === "my-trips") {
+    renderSaved();
+    window.addEventListener("pageshow", (event) => {
+      if (event.persisted) renderSaved();
+    });
+  }
   if (page === "planner") return;
   const explore = $("#explore");
   explore.innerHTML =
@@ -358,6 +417,13 @@
   const money = (value) => "₹" + Math.round(value).toLocaleString("en-IN");
   form.onsubmit = (event) => {
     event.preventDefault();
+    // Restore this search when returning from a trip detail page.
+    const query = new URLSearchParams();
+    for (const field of form.querySelectorAll("select, input[id]")) {
+      if (!field.disabled && (field.type !== "radio" || field.checked))
+        query.set(field.id, field.value);
+    }
+    history.replaceState(null, "", "?" + query);
     const people = Number($("#people").value);
     const rooms = stay ? Number($("#rooms").value) : 1;
     const type = $("#type");
@@ -408,6 +474,22 @@
         title: title + " · " + journey + " · " + name,
         summary,
         cost,
+        service: key,
+        people,
+
+        basis: stay
+          ? rooms +
+            (key === "hotels" ? " room" : " unit") +
+            (rooms > 1 ? "s" : "") +
+            " × " +
+            nights +
+            (nights > 1 ? " nights" : " night")
+          : cab
+            ? "1 vehicle"
+            : people +
+              (people === 1 ? " traveller" : " travellers") +
+              (round() ? " × 2 flights" : ""),
+        query: query.toString(),
       };
       const row = document.createElement("article");
       row.innerHTML = icon(image) + "<b></b><strong></strong><button></button>";
@@ -426,6 +508,7 @@
         if (!trips.some(matches)) save([...trips, trip]);
         refresh();
       };
+      addDetails(row, trip);
       list.append(row);
     });
     results.querySelector("select").onchange = () =>
@@ -433,4 +516,20 @@
     results.hidden = false;
     results.scrollIntoView({ block: "center" });
   };
+
+  const params = new URLSearchParams(location.search);
+  if (params.has("departure")) {
+    for (const field of form.querySelectorAll("select, input[id]")) {
+      const value = params.get(field.id);
+      if (!value) continue;
+      if (field.type === "radio") field.checked = true;
+      else if (
+        field.tagName !== "SELECT" ||
+        Array.from(field.options).some((option) => option.value === value)
+      )
+        field.value = value;
+    }
+    update();
+    if (form.checkValidity()) form.requestSubmit();
+  }
 })();

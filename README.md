@@ -12,6 +12,20 @@ The homepage defaults to flights. Direct links include `/flights/`, `/hotels/`, 
 
 The shared interface in public/travel.js uses a fixed city list and illustrative schedules and prices. It does not query providers or check whether a particular route exists. My Trips stores saved options in localStorage on the current device. Anyone using the same browser profile can see them. Remove entries on /my-trips/ or clear site data to erase them.
 
+## Try the demo checkout
+
+1. Choose a service, search and select **View details** on a result or saved option.
+2. Check the dates, selection and sample price on `/trip-details/`. Use **Back to results** to change the selection.
+3. Continue to `/travellers/` and choose **Fill sample names**. Use fictional names only.
+4. At `/payment/`, review the travellers and select simulated UPI, card or pay later. Accept the displayed terms. Changing the method requires a new acknowledgement.
+5. Finish to view `/confirmation/` and download a text summary. A demo reference cannot be used for travel. The amount paid and amount due are both zero.
+
+No provider receives a reservation or payment. The site has no card, PIN or UPI ID fields. Traveller names are held in session storage for the current checkout and removed from that record on completion. Completed summaries are available under **My trips** in the same tab. Checkout URLs rely on this tab's session storage. Use the service page to start a new checkout.
+
+For browser tests install Python Playwright and Chromium, then run `python tests/checkout.py`. The test starts a local HTTP server and exercises all eight services at phone and desktop widths.
+
+## Itinerary planner
+
 The planner at /planner/ generates downloadable itineraries for Goa, Kerala, Jaipur and Agra. Edit public/planner.js to change the suggestions. There are no accounts, payments, live reservations or CMS connections on the static site.
 
 The optional WordPress source is for separate development. Its Docker setup uses WordPress's default cache. The changes affect new installations and leave any existing database records intact. Never upload local credentials. The original planning documents and duplicate theme copy are omitted.
